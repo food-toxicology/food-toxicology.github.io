@@ -29,6 +29,7 @@
       --radius-group: 13px;
       --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
       --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+      --ease-island: cubic-bezier(0.22, 1.24, 0.36, 1);
     }
 
     * {
@@ -161,12 +162,153 @@
       transform: translate3d(0, 0, 0);
     }
 
+    /* ================= CULT UI DYNAMIC ISLAND PILL ================= */
+    .dynamic-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      padding: 0 10px;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--label);
+      max-width: 100%;
+      overflow: hidden;
+      white-space: nowrap;
+      will-change: width, transform, background-color;
+      transition:
+        width 0.44s var(--ease-island),
+        background-color 0.28s var(--ease-ios),
+        box-shadow 0.28s var(--ease-ios),
+        padding 0.36s var(--ease-island),
+        transform 0.34s var(--ease-island);
+    }
+
+    .dynamic-pill.is-island {
+      background: #1C1C1E;
+      color: #FFFFFF;
+      padding: 0 13px 0 10px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16), 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .dynamic-pill.island-bump {
+      animation: islandBump 0.36s var(--ease-island);
+    }
+
+    .dp-layer {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: opacity 0.22s var(--ease-ios), transform 0.3s var(--ease-ios), filter 0.22s ease;
+    }
+
+    .dp-idle {
+      position: relative;
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .dp-island {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate3d(-50%, -50%, 0) scale(0.84);
+      opacity: 0;
+      filter: blur(3px);
+      pointer-events: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.1px;
+      color: #FFFFFF;
+    }
+
+    .dynamic-pill.is-island .dp-idle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate3d(-50%, -50%, 0) scale(0.84);
+      opacity: 0;
+      filter: blur(3px);
+      pointer-events: none;
+    }
+
+    .dynamic-pill.is-island .dp-island {
+      position: relative;
+      left: auto;
+      top: auto;
+      transform: scale(1);
+      opacity: 1;
+      filter: blur(0);
+      pointer-events: auto;
+    }
+
+    .dp-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dp-ico.streak,
+    .dp-ico.kill { color: #34C759; }
+    .dp-ico.timer { color: #FF9F0A; }
+
+    /* ================= ANIMATE UI SLIDING NUMBER ================= */
     .nav-counter {
       font-size: 15.5px;
       font-weight: 600;
       color: var(--label);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .slide-num-group {
+      display: inline-flex;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slide-num-slot {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      height: 1.32em;
+      line-height: 1.32;
+      vertical-align: middle;
+    }
+
+    .slide-num-sizer {
+      visibility: hidden;
+      display: inline-block;
+    }
+
+    .slide-num-out,
+    .slide-num-in {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+
+    .slide-num-out.up { animation: slideNumOutUp 0.26s var(--ease-ios) forwards; }
+    .slide-num-in.up { animation: slideNumInUp 0.28s var(--ease-spring) both; }
+    .slide-num-out.down { animation: slideNumOutDown 0.26s var(--ease-ios) forwards; }
+    .slide-num-in.down { animation: slideNumInDown 0.28s var(--ease-spring) both; }
+
+    .nav-counter-sep {
+      color: var(--label-2);
+      font-weight: 500;
     }
 
     .nav-timer {
@@ -177,6 +319,12 @@
       padding: 2px 8px;
       border-radius: 99px;
       font-variant-numeric: tabular-nums;
+      transition: background-color 0.25s var(--ease-ios), color 0.25s var(--ease-ios);
+    }
+
+    .nav-timer.urgent {
+      color: var(--red);
+      background: var(--red-tint);
     }
 
     .nav-btn {
@@ -908,7 +1056,7 @@
       animation: drawCheck 0.32s var(--ease-ios) 0.04s forwards;
     }
 
-    /* Compact Feedback Row */
+    /* Compact Feedback Row & Mnemonic Row (Motion Primitives Blur-Fade) */
     .feedback-row {
       margin-top: 14px;
       padding: 10px 12px;
@@ -919,7 +1067,11 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      animation: fadeSlideUp 0.22s var(--ease-ios) both;
+    }
+
+    .feedback-row.blur-fade-enter {
+      will-change: opacity, transform, filter;
+      animation: blurFadeIn 0.3s var(--ease-ios) both;
     }
 
     .feedback-row.ok { background: var(--green-tint); color: var(--green-text); }
@@ -937,8 +1089,11 @@
       gap: 8px;
       font-size: 13.5px;
       line-height: 1.5;
-      color: var(--label-1);
-      animation: fbIn 0.28s var(--spring-sheet) both;
+      color: var(--label);
+    }
+    .mnemonic-row.blur-fade-enter {
+      will-change: opacity, transform, filter;
+      animation: blurFadeIn 0.36s var(--ease-ios) 0.05s both;
     }
     .mnemonic-ico {
       flex-shrink: 0;
@@ -961,12 +1116,39 @@
       color: inherit;
       font-size: 13px;
       font-weight: 600;
-      padding: 2px 4px;
+      padding: 3px 6px;
+      border-radius: 7px;
       cursor: pointer;
       flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.16s var(--ease-ios), opacity 0.14s ease, background-color 0.16s ease;
     }
 
-    .fb-action:active { opacity: 0.55; }
+    .fb-action:active { opacity: 0.6; transform: scale(0.92); }
+
+    .master-btn {
+      will-change: transform;
+    }
+
+    .master-btn:active {
+      transform: scale(0.92);
+    }
+
+    .master-btn.master-pop {
+      animation: masterPop 0.36s var(--ease-spring) both;
+    }
+
+    .master-btn .master-ico {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .master-btn.master-pop .master-ico {
+      animation: iconPopIn 0.34s var(--ease-spring) both;
+    }
 
     /* Personal Note Accordion */
     .note-group {
@@ -1324,6 +1506,80 @@
     .cta-full:active:not(:disabled) { transform: scale(0.98); opacity: 0.82; }
     .cta-full:disabled { opacity: 0.35; cursor: not-allowed; }
 
+    /* Copy Button Icon State Morph */
+    .copy-morph-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition:
+        transform 0.18s var(--ease-ios),
+        background-color 0.26s var(--ease-ios),
+        color 0.26s var(--ease-ios),
+        box-shadow 0.26s var(--ease-ios);
+    }
+
+    .copy-morph-btn.is-copied {
+      background: rgba(52, 199, 89, 0.14);
+      color: var(--green-text);
+      box-shadow: inset 0 0 0 1px rgba(52, 199, 89, 0.32);
+      animation: copyBtnBounce 0.38s var(--ease-spring);
+    }
+
+    .morph-ico-wrap {
+      position: relative;
+      width: 17px;
+      height: 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .morph-ico {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity, filter;
+      transition: transform 0.32s var(--ease-spring), opacity 0.2s var(--ease-ios), filter 0.2s ease;
+    }
+
+    .morph-ico-default {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0);
+    }
+
+    .morph-ico-done {
+      opacity: 0;
+      color: var(--green);
+      transform: scale(0.42) rotate(-18deg);
+      filter: blur(2px);
+    }
+
+    .copy-morph-btn.is-copied .morph-ico-default {
+      opacity: 0;
+      transform: scale(0.42) rotate(16deg);
+      filter: blur(2px);
+    }
+
+    .copy-morph-btn.is-copied .morph-ico-done {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+      filter: blur(0);
+    }
+
+    .copy-morph-btn.is-copied .morph-ico-done .check-path {
+      stroke-dashoffset: 24;
+      animation: drawCheck 0.3s var(--ease-ios) 0.04s forwards;
+    }
+
+    .drawer-content-fade {
+      animation: drawerContentFade 0.22s var(--ease-ios) both;
+    }
+
     /* Answer Sheet Grid */
     .sheet-grid {
       display: grid;
@@ -1518,6 +1774,43 @@
       transition: transform 0.18s var(--ease-ios), opacity 0.16s ease;
     }
 
+    /* Motion Primitives In-Place FLIP Lightbox */
+    .lb-mask.flip-entering {
+      opacity: 0;
+    }
+    .lb-mask.flip-entering .lb-panel {
+      opacity: 0;
+      transform: none;
+      transition: opacity 0.2s var(--ease-ios) 0.1s;
+    }
+    .lb-mask.flip-closing {
+      opacity: 0;
+      transition: opacity 0.18s var(--ease-ios) 0.14s;
+    }
+    .lb-mask.flip-closing .lb-panel {
+      opacity: 0;
+      transform: none;
+      transition: opacity 0.12s ease;
+    }
+    .lb-flip-ghost {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      background: #FFFFFF;
+      border-radius: 6px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      will-change: transform, border-radius, box-shadow;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .lb-flip-ghost img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #FFFFFF;
+    }
+
     .lb-head {
       padding: 10px 14px;
       border-bottom: 0.5px solid var(--sep);
@@ -1583,7 +1876,11 @@
       gap: 7px;
       white-space: nowrap;
       will-change: transform, opacity;
-      transition: opacity 0.22s var(--ease-ios), transform 0.32s var(--ease-spring);
+      transition: top 0.28s var(--ease-ios), opacity 0.22s var(--ease-ios), transform 0.32s var(--ease-spring);
+    }
+
+    body.island-active .sonner-toast {
+      top: calc(54px + env(safe-area-inset-top));
     }
 
     .sonner-toast.show {
@@ -1658,6 +1955,115 @@
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
+    @keyframes blurFadeIn {
+      from {
+        opacity: 0;
+        filter: blur(4px);
+        transform: translate3d(0, 6px, 0);
+      }
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes islandBump {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.045, 0.965); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes slideNumOutUp {
+      from { opacity: 1; transform: translate3d(0, 0, 0); }
+      to { opacity: 0; transform: translate3d(0, -105%, 0); }
+    }
+
+    @keyframes slideNumInUp {
+      from { opacity: 0; transform: translate3d(0, 105%, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes slideNumOutDown {
+      from { opacity: 1; transform: translate3d(0, 0, 0); }
+      to { opacity: 0; transform: translate3d(0, 105%, 0); }
+    }
+
+    @keyframes slideNumInDown {
+      from { opacity: 0; transform: translate3d(0, -105%, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes copyBtnBounce {
+      0% { transform: scale(1); }
+      30% { transform: scale(0.96); }
+      68% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes masterPop {
+      0% { transform: scale(0.88); }
+      52% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes iconPopIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      65% { opacity: 1; transform: scale(1.15); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes drawerContentFade {
+      from { opacity: 0; transform: translate3d(0, 5px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* React Bits Stagger Entrance & Minimalist Click Spark */
+    .stagger-in {
+      animation: homeStaggerIn 0.34s var(--ease-ios) var(--stagger-delay, 0ms) both;
+    }
+
+    @keyframes homeStaggerIn {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .click-spark-svg {
+      position: fixed;
+      width: 64px;
+      height: 64px;
+      pointer-events: none;
+      z-index: 125;
+      overflow: visible;
+    }
+
+    .click-spark-ray {
+      transform-origin: 0 0;
+      will-change: transform, opacity;
+      animation: clickSparkRay 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes clickSparkRay {
+      0% {
+        opacity: 0.95;
+        transform: translate3d(0, 0, 0) scaleX(0.45);
+      }
+      35% {
+        opacity: 1;
+        transform: translate3d(7px, 0, 0) scaleX(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(17px, 0, 0) scaleX(0.18);
+      }
+    }
+
     @media (max-width: 370px) {
       .quick-grid { gap: 8px; }
       .quick-tile { padding: 12px 9px 10px; }
@@ -1715,11 +2121,27 @@
     let interactionSeq = 0;
     let pendingCardAnim = null;
     let starPopPending = false;
+    let masterPopQid = null;
     let prevRingPct = 0;
     let prevTickVals = {};
     let sheetClosing = false;
     let lbClosing = false;
     let vaulSavedScrollY = 0;
+
+    // 4 micro-interaction states
+    let dynamicIsland = null; // null | { kind, text, id }
+    let dynamicIslandSeq = 0;
+    let dynamicIslandTimer = null;
+    let dynamicIslandWidthTimer = null;
+    let sessionStreak = 0;
+    let examWarned60 = false;
+    let counterRoll = null; // null | { prev, next, dir }
+    let lastRevealedKey = null;
+    let homeStaggerPending = true;
+    let activeFlipGhost = null;
+    let activeFlipHiddenEls = [];
+    let lbOpenTimer = null;
+    let lbCloseTimer = null;
 
     let noteOpenMap = {};
     let noteEditingQid = null;
@@ -1758,7 +2180,13 @@
       toastOk: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8.5 12.5l2.3 2.3 4.8-5.1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
       toastErr: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.5l5 5m0-5l-5 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
       toastInfo: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="#fff"/></svg>`,
-      toastStar: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg>`
+      toastStar: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg>`,
+      copy: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.2"/><path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/></svg>`,
+      islandStreak: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      islandKill: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+      islandTimer: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9.5" y1="2.5" x2="14.5" y2="2.5"/></svg>`,
+      masterCheck: `<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/></svg>`,
+      masterUndo: `<svg width="13.5" height="13.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>`
     };
 
     function defaultSettings() {
@@ -1929,6 +2357,224 @@
       el.classList.add('show');
       clearTimeout(el._t);
       el._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    // ================= CULT UI DYNAMIC ISLAND PILL =================
+    function getDynamicIslandIcon(kind) {
+      if (kind === 'kill') return SF.islandKill;
+      if (kind === 'timer') return SF.islandTimer;
+      return SF.islandStreak;
+    }
+
+    function clearDynamicIsland() {
+      clearTimeout(dynamicIslandTimer);
+      clearTimeout(dynamicIslandWidthTimer);
+      dynamicIslandTimer = null;
+      dynamicIslandWidthTimer = null;
+      dynamicIsland = null;
+      document.body.classList.remove('island-active');
+    }
+
+    function morphDynamicPillWidth(pill, mutateFn, seqId) {
+      if (!pill) {
+        mutateFn();
+        return;
+      }
+      if (REDUCED_MOTION()) {
+        mutateFn();
+        pill.style.width = '';
+        return;
+      }
+      const fromW = pill.getBoundingClientRect().width;
+      mutateFn();
+      pill.style.transition = 'none';
+      pill.style.width = 'auto';
+      const toW = pill.getBoundingClientRect().width;
+      pill.style.width = `${fromW.toFixed(1)}px`;
+      void pill.offsetWidth;
+      pill.style.transition = '';
+      pill.style.width = `${toW.toFixed(1)}px`;
+      clearTimeout(dynamicIslandWidthTimer);
+      dynamicIslandWidthTimer = setTimeout(() => {
+        if (seqId === dynamicIslandSeq && document.contains(pill)) {
+          pill.style.width = '';
+        }
+      }, 470);
+    }
+
+    function triggerDynamicIsland(kind, text) {
+      if (view !== 'quiz') return;
+      clearTimeout(dynamicIslandTimer);
+      const wasIsland = !!dynamicIsland;
+      const myId = ++dynamicIslandSeq;
+      dynamicIsland = { kind, text, id: myId };
+      document.body.classList.add('island-active');
+
+      const pill = document.getElementById('dynamic-pill');
+      if (pill) {
+        morphDynamicPillWidth(pill, () => {
+          const ico = document.getElementById('dp-island-ico');
+          const txt = document.getElementById('dp-island-txt');
+          if (ico) {
+            ico.className = `dp-ico ${kind}`;
+            ico.innerHTML = getDynamicIslandIcon(kind);
+          }
+          if (txt) txt.textContent = text;
+          pill.classList.add('is-island');
+        }, myId);
+        if (wasIsland && !REDUCED_MOTION()) {
+          pill.classList.remove('island-bump');
+          void pill.offsetWidth;
+          pill.classList.add('island-bump');
+        }
+      }
+
+      dynamicIslandTimer = setTimeout(() => {
+        collapseDynamicIsland(myId);
+      }, 1600);
+    }
+
+    function collapseDynamicIsland(expectedId) {
+      if (!dynamicIsland || dynamicIsland.id !== expectedId) return;
+      dynamicIsland = null;
+      dynamicIslandTimer = null;
+      document.body.classList.remove('island-active');
+      const pill = document.getElementById('dynamic-pill');
+      if (view === 'quiz' && pill) {
+        const seq = ++dynamicIslandSeq;
+        morphDynamicPillWidth(pill, () => {
+          pill.classList.remove('is-island');
+          pill.classList.remove('island-bump');
+        }, seq);
+      }
+    }
+
+    // ================= FAMILY DRAWER SMOOTH HEIGHT TRANSITION =================
+    function clearDrawerHeightAnim(panel) {
+      if (!panel) return;
+      if (panel._hOnEnd) {
+        panel.removeEventListener('transitionend', panel._hOnEnd);
+        panel._hOnEnd = null;
+      }
+      clearTimeout(panel._hTimer);
+      panel._hTimer = null;
+      panel.style.height = '';
+    }
+
+    function animateDrawerHeight(mutateFn) {
+      const panel = document.getElementById('vaul-panel');
+      if (!panel || REDUCED_MOTION()) {
+        mutateFn();
+        return;
+      }
+      if (panel._hOnEnd) {
+        panel.removeEventListener('transitionend', panel._hOnEnd);
+        panel._hOnEnd = null;
+      }
+      clearTimeout(panel._hTimer);
+      panel._hTimer = null;
+
+      const startH = panel.getBoundingClientRect().height;
+      mutateFn();
+
+      panel.style.transition = 'none';
+      panel.style.height = 'auto';
+      const endH = panel.getBoundingClientRect().height;
+
+      if (Math.abs(endH - startH) < 1) {
+        panel.style.height = '';
+        panel.style.transition = '';
+        return;
+      }
+
+      panel.style.height = `${startH.toFixed(1)}px`;
+      void panel.offsetHeight;
+      panel.style.transition = 'transform 0.42s cubic-bezier(0.32, 0.72, 0, 1), height 0.34s cubic-bezier(0.32, 0.72, 0, 1)';
+      panel.style.height = `${endH.toFixed(1)}px`;
+
+      const finish = () => {
+        if (panel._hOnEnd) {
+          panel.removeEventListener('transitionend', panel._hOnEnd);
+          panel._hOnEnd = null;
+        }
+        clearTimeout(panel._hTimer);
+        panel._hTimer = null;
+        if (!sheetClosing && document.contains(panel)) {
+          panel.style.height = '';
+          panel.style.transition = '';
+        }
+      };
+      panel._hOnEnd = (ev) => {
+        if (ev.target === panel && ev.propertyName === 'height') finish();
+      };
+      panel.addEventListener('transitionend', panel._hOnEnd);
+      panel._hTimer = setTimeout(finish, 390);
+    }
+
+    // ================= ANIMATE UI SLIDING NUMBER =================
+    function buildSlidingNumberHtml(curNum, roll) {
+      if (!roll || REDUCED_MOTION() || roll.prev === roll.next) {
+        return `<span class="slide-num-group"><span>${curNum}</span></span>`;
+      }
+      const dirCls = roll.dir > 0 ? 'up' : 'down';
+      const pStr = String(roll.prev);
+      const nStr = String(roll.next);
+      if (pStr.length === nStr.length) {
+        let html = '<span class="slide-num-group">';
+        for (let i = 0; i < nStr.length; i++) {
+          if (pStr[i] === nStr[i]) {
+            html += `<span>${nStr[i]}</span>`;
+          } else {
+            html += `
+              <span class="slide-num-slot">
+                <span class="slide-num-sizer" aria-hidden="true">${nStr[i]}</span>
+                <span class="slide-num-out ${dirCls}" aria-hidden="true">${pStr[i]}</span>
+                <span class="slide-num-in ${dirCls}">${nStr[i]}</span>
+              </span>`;
+          }
+        }
+        html += '</span>';
+        return html;
+      }
+      return `
+        <span class="slide-num-group">
+          <span class="slide-num-slot">
+            <span class="slide-num-sizer" aria-hidden="true">${nStr}</span>
+            <span class="slide-num-out ${dirCls}" aria-hidden="true">${pStr}</span>
+            <span class="slide-num-in ${dirCls}">${nStr}</span>
+          </span>
+        </span>
+      `;
+    }
+
+    // ================= REACT BITS MINIMALIST CLICK SPARK =================
+    function spawnClickSpark(x, y, color) {
+      if (REDUCED_MOTION() || !Number.isFinite(x) || !Number.isFinite(y)) return;
+      const NS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 64 64');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('class', 'click-spark-svg');
+      svg.style.left = `${(x - 32).toFixed(1)}px`;
+      svg.style.top = `${(y - 32).toFixed(1)}px`;
+      const baseAngle = Math.random() * 24;
+      for (let i = 0; i < 6; i++) {
+        const g = document.createElementNS(NS, 'g');
+        g.setAttribute('transform', `translate(32 32) rotate(${(baseAngle + i * 60).toFixed(1)})`);
+        const line = document.createElementNS(NS, 'line');
+        line.setAttribute('class', 'click-spark-ray');
+        line.setAttribute('x1', '7');
+        line.setAttribute('y1', '0');
+        line.setAttribute('x2', '16');
+        line.setAttribute('y2', '0');
+        line.setAttribute('stroke', color);
+        line.setAttribute('stroke-width', '1.8');
+        line.setAttribute('stroke-linecap', 'round');
+        g.appendChild(line);
+        svg.appendChild(g);
+      }
+      document.body.appendChild(svg);
+      setTimeout(() => svg.remove(), 420);
     }
 
     // ================= NUMBER TICKER (MagicUI / Fluid Interfaces) =================
@@ -2251,6 +2897,7 @@
         shell.classList.remove('vaul-scaled');
       }
       document.body.classList.remove('vaul-open');
+      clearDrawerHeightAnim(document.getElementById('vaul-panel'));
       modal = null;
       sheetClosing = false;
       document.getElementById('modal-root').innerHTML = '';
@@ -2266,7 +2913,14 @@
         }
         session.timeLeft--;
         const tEl = document.getElementById('exam-timer');
-        if (tEl) tEl.textContent = formatTime(session.timeLeft);
+        if (tEl) {
+          tEl.textContent = formatTime(session.timeLeft);
+          tEl.classList.toggle('urgent', session.timeLeft <= 60);
+        }
+        if (session.timeLeft <= 60 && session.timeLeft > 0 && !examWarned60) {
+          examWarned60 = true;
+          triggerDynamicIsland('timer', `仅剩 ${session.timeLeft} 秒`);
+        }
         if (session.timeLeft % 5 === 0) persistCurrentSession();
         if (session.timeLeft <= 0) {
           clearInterval(examTimer);
@@ -2282,10 +2936,16 @@
         return;
       }
       clearTimers();
+      clearDynamicIsland();
+      cleanupFlipGhost();
       resetVaulImmediate();
       noteOpenMap = {};
       noteEditingQid = null;
       lastInteraction = null;
+      counterRoll = null;
+      lastRevealedKey = null;
+      sessionStreak = 0;
+      examWarned60 = false;
       pendingCardAnim = 'enter-right';
       sessionUidCounter++;
 
@@ -2342,10 +3002,13 @@
       render();
     }
 
-    function chooseOption(origLabel) {
+    function chooseOption(origLabel, e) {
       if (!session || session.isExamReview) return;
       const q = session.questions[session.idx];
       clearTimeout(autoNextTimer);
+
+      const sparkX = (e && typeof e.clientX === 'number' && (e.clientX || e.clientY)) ? e.clientX : null;
+      const sparkY = (e && typeof e.clientY === 'number' && (e.clientX || e.clientY)) ? e.clientY : null;
 
       if (session.mode === 'exam') {
         session.answers[session.idx] = origLabel;
@@ -2386,12 +3049,14 @@
 
       let autoKilledNow = false;
       if (!isCorrect) {
+        sessionStreak = 0;
         st.wrong += 1;
         st.lastWrong = true;
         st.correctStreak = 0;
         st.inWrongBook = true;
         st.mastered = false;
       } else {
+        sessionStreak += 1;
         st.lastWrong = false;
         st.correctStreak = (st.correctStreak || 0) + 1;
         if (st.inWrongBook && state.settings.autoKill && st.correctStreak >= KILL_STREAK_TARGET) {
@@ -2403,16 +3068,34 @@
 
       persistCurrentSession();
       const nowActiveWrongs = countActiveWrongs();
+
+      renderMainView();
+
+      // Dynamic Island feedback (priority: auto-kill > streak >= 2)
       if (autoKilledNow) {
+        triggerDynamicIsland('kill', '已斩错题');
         if (prevActiveWrongs > 0 && nowActiveWrongs === 0) {
           showToast('错题本已全部清空', 'ok');
           launchConfetti();
         } else {
           showToast('连对 2 次，已移出错题本', 'ok');
         }
+      } else if (isCorrect && sessionStreak >= 2) {
+        triggerDynamicIsland('streak', `连对 ${sessionStreak} 题`);
       }
 
-      renderMainView();
+      // Minimalist Click Spark on correct answer only
+      if (isCorrect) {
+        if (sparkX !== null && sparkY !== null) {
+          spawnClickSpark(sparkX, sparkY, '#34C759');
+        } else {
+          const badge = document.querySelector('.opt-item.correct .opt-badge');
+          if (badge) {
+            const r = badge.getBoundingClientRect();
+            spawnClickSpark(r.left + r.width / 2, r.top + r.height / 2, '#34C759');
+          }
+        }
+      }
 
       if (isCorrect && state.settings.autoNext && session.idx < session.questions.length - 1) {
         const expectedUid = session.uid;
@@ -2440,6 +3123,7 @@
       if (e) e.stopPropagation();
       const prevActiveWrongs = countActiveWrongs();
       const st = ensureStat(qid);
+      let newlyMastered = false;
       if (st.mastered) {
         st.mastered = false;
         if (st.wrong > 0) {
@@ -2450,25 +3134,43 @@
       } else {
         st.mastered = true;
         st.inWrongBook = false;
-        const nowActiveWrongs = countActiveWrongs();
-        if (prevActiveWrongs > 0 && nowActiveWrongs === 0) {
-          showToast('错题本已全部清空', 'ok');
-          launchConfetti();
-        } else {
-          showToast('已标为掌握', 'ok');
-        }
+        newlyMastered = true;
       }
+      masterPopQid = qid;
       lastInteraction = null;
       saveState();
       if (modal === 'stats') {
-        renderStatsBodyOnly();
+        if (newlyMastered) {
+          const nowActiveWrongs = countActiveWrongs();
+          if (prevActiveWrongs > 0 && nowActiveWrongs === 0) {
+            showToast('错题本已全部清空', 'ok');
+            launchConfetti();
+          } else {
+            showToast('已标为掌握', 'ok');
+          }
+        }
+        animateDrawerHeight(() => {
+          renderStatsBodyOnly();
+        });
       } else {
         renderMainView();
+        if (newlyMastered) {
+          if (view === 'quiz') triggerDynamicIsland('kill', '已斩错题');
+          const nowActiveWrongs = countActiveWrongs();
+          if (prevActiveWrongs > 0 && nowActiveWrongs === 0) {
+            showToast('错题本已全部清空', 'ok');
+            launchConfetti();
+          } else {
+            showToast('已标为掌握', 'ok');
+          }
+        }
       }
     }
 
     function finishExam() {
       clearTimers();
+      clearDynamicIsland();
+      cleanupFlipGhost();
       resetVaulImmediate();
       if (!session) return;
       let correct = 0;
@@ -2516,7 +3218,12 @@
       }
     }
 
-    function toggleFav(qid) {
+    function toggleFav(qid, e) {
+      let sparkPt = null;
+      if (e && e.currentTarget) {
+        const r = e.currentTarget.getBoundingClientRect();
+        sparkPt = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      }
       const st = ensureStat(qid);
       st.fav = !st.fav;
       lastInteraction = null;
@@ -2524,6 +3231,16 @@
       saveState();
       showToast(st.fav ? '已收藏' : '已取消收藏', st.fav ? 'star' : 'info');
       renderMainView();
+      if (st.fav) {
+        if (!sparkPt) {
+          const btn = document.querySelector('.star-btn');
+          if (btn) {
+            const r = btn.getBoundingClientRect();
+            sparkPt = { x: r.left + r.width / 2, y: r.top + r.height / 2 };
+          }
+        }
+        if (sparkPt) spawnClickSpark(sparkPt.x, sparkPt.y, '#FF9500');
+      }
     }
 
     function toggleSetting(key, val) {
@@ -2630,8 +3347,17 @@
       if (!session || newIdx < 0 || newIdx >= session.questions.length) return;
       flushUnsavedNote();
       clearTimeout(autoNextTimer);
+      const prevNum = session.idx + 1;
+      const nextNum = newIdx + 1;
+      if (nextNum !== prevNum) {
+        const dir = nextNum > prevNum ? 1 : -1;
+        counterRoll = { prev: prevNum, next: nextNum, dir };
+      } else {
+        counterRoll = null;
+      }
       session.idx = newIdx;
       lastInteraction = null;
+      lastRevealedKey = null;
       pendingCardAnim = animClass || null;
       persistCurrentSession();
       renderMainView();
@@ -2639,12 +3365,42 @@
       window.scrollTo(0, 0);
     }
 
-    // ================= LIGHTBOX WITH SMOOTH SPRING =================
-    function openLightbox(title, images, e) {
+    // ================= MOTION PRIMITIVES IN-PLACE FLIP LIGHTBOX =================
+    function isRectInViewport(r) {
+      if (!r || r.width < 4 || r.height < 4) return false;
+      return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+    }
+
+    function cleanupFlipGhost() {
+      clearTimeout(lbOpenTimer);
+      clearTimeout(lbCloseTimer);
+      lbOpenTimer = null;
+      lbCloseTimer = null;
+      if (activeFlipGhost) {
+        activeFlipGhost.remove();
+        activeFlipGhost = null;
+      }
+      for (const el of activeFlipHiddenEls) {
+        if (el && el.style) el.style.visibility = '';
+      }
+      activeFlipHiddenEls = [];
+    }
+
+    function openLightbox(title, images, e, sourceEl, sourceImgIndex) {
       if (e) e.stopPropagation();
       if (!images || !images.length) return;
+      cleanupFlipGhost();
       lbClosing = false;
-      lightbox = { title, images, zoom: 1 };
+      const srcEl = sourceEl || null;
+      const srcRect = srcEl ? srcEl.getBoundingClientRect() : null;
+      lightbox = {
+        title,
+        images,
+        zoom: 1,
+        sourceEl: srcEl,
+        sourceRect: srcRect,
+        sourceImgIndex: sourceImgIndex || 0
+      };
       renderLightbox(true);
     }
 
@@ -2672,18 +3428,76 @@
     function closeLightbox(e) {
       if (e && e.target !== e.currentTarget) return;
       if (!lightbox || lbClosing) return;
-      const mask = document.querySelector('#lightbox-root .lb-mask');
+      cleanupFlipGhost();
+
+      const root = document.getElementById('lightbox-root');
+      const mask = root ? root.querySelector('.lb-mask') : null;
+      const imgs = root ? root.querySelectorAll('#lb-img-wrap img') : [];
+      const fromImg = imgs[lightbox.sourceImgIndex] || imgs[0] || null;
+      const targetEl = (lightbox.sourceEl && document.contains(lightbox.sourceEl)) ? lightbox.sourceEl : null;
+      const targetRect = targetEl ? targetEl.getBoundingClientRect() : null;
+      const fromRect = fromImg ? fromImg.getBoundingClientRect() : null;
+
+      const canFlipBack = !REDUCED_MOTION()
+        && !!mask
+        && !!targetEl
+        && isRectInViewport(targetRect)
+        && !!fromRect
+        && isRectInViewport(fromRect)
+        && fromRect.width <= window.innerWidth * 1.4;
+
+      if (canFlipBack) {
+        lbClosing = true;
+        const ghost = document.createElement('div');
+        ghost.className = 'lb-flip-ghost';
+        ghost.style.left = `${fromRect.left.toFixed(2)}px`;
+        ghost.style.top = `${fromRect.top.toFixed(2)}px`;
+        ghost.style.width = `${fromRect.width.toFixed(2)}px`;
+        ghost.style.height = `${fromRect.height.toFixed(2)}px`;
+        ghost.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+        const img = document.createElement('img');
+        img.src = fromImg.getAttribute('src') || '';
+        img.alt = '';
+        ghost.appendChild(img);
+        document.body.appendChild(ghost);
+        activeFlipGhost = ghost;
+
+        fromImg.style.visibility = 'hidden';
+        targetEl.style.visibility = 'hidden';
+        activeFlipHiddenEls = [fromImg, targetEl];
+        mask.classList.add('flip-closing');
+
+        void ghost.offsetWidth;
+        const dx = targetRect.left - fromRect.left;
+        const dy = targetRect.top - fromRect.top;
+        const sx = targetRect.width / fromRect.width;
+        const sy = targetRect.height / fromRect.height;
+        ghost.style.transition = 'transform 0.28s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.24s ease, border-radius 0.28s ease';
+        ghost.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+        ghost.style.boxShadow = '0 0 0 rgba(0, 0, 0, 0)';
+        ghost.style.borderRadius = '2px';
+
+        lbCloseTimer = setTimeout(() => {
+          cleanupFlipGhost();
+          lbClosing = false;
+          lightbox = null;
+          if (root) root.innerHTML = '';
+        }, 330);
+        return;
+      }
+
       if (mask) {
         lbClosing = true;
         mask.classList.add('closing');
-        setTimeout(() => {
+        lbCloseTimer = setTimeout(() => {
+          lbCloseTimer = null;
           lbClosing = false;
           lightbox = null;
-          document.getElementById('lightbox-root').innerHTML = '';
+          if (root) root.innerHTML = '';
         }, 190);
       } else {
         lightbox = null;
-        document.getElementById('lightbox-root').innerHTML = '';
+        if (root) root.innerHTML = '';
       }
     }
 
@@ -2704,6 +3518,7 @@
       if (mask) {
         sheetClosing = true;
         if (panel) {
+          clearDrawerHeightAnim(panel);
           panel.style.transition = '';
           panel.style.transform = '';
         }
@@ -2722,8 +3537,13 @@
     }
 
     // ================= BUILD CHAPTER ROWS HTML =================
-    function buildChapterListHtml() {
-      return BANK.map(ch => {
+    function buildChapterListHtml(stagger = false, startIdx = 6) {
+      return BANK.map((ch, idx) => {
+        const staggerAttr = stagger
+          ? ` style="--stagger-delay:${(startIdx + idx) * 22}ms"`
+          : '';
+        const staggerCls = stagger ? ' stagger-in' : '';
+
         if (ch.showAnswer) {
           let done = 0, attempts = 0, wrong = 0, wrongActive = 0;
           for (const q of ch.questions) {
@@ -2743,7 +3563,7 @@
             : '';
 
           return `
-            <div class="ios-cell" onclick="startChapter('${ch.id}', chapterMode)">
+            <div class="ios-cell${staggerCls}"${staggerAttr} onclick="startChapter('${ch.id}', chapterMode)">
               <div class="cell-main">
                 <div class="cell-title">${escapeHtml(ch.title)}</div>
                 <div class="cell-sub">
@@ -2771,7 +3591,7 @@
             : '';
 
           return `
-            <div class="ios-cell" onclick="startChapter('${ch.id}', chapterMode)">
+            <div class="ios-cell${staggerCls}"${staggerAttr} onclick="startChapter('${ch.id}', chapterMode)">
               <div class="cell-main">
                 <div class="cell-title">${escapeHtml(ch.title)}</div>
                 <div class="cell-sub">
@@ -2797,6 +3617,9 @@
       const coverPct = ov.gradedTotal ? Math.round((ov.answeredUnique / ov.gradedTotal) * 100) : 0;
       const startOffset = RING_C * (1 - prevRingPct / 100);
       const targetOffset = RING_C * (1 - coverPct / 100);
+      const doStagger = homeStaggerPending && !REDUCED_MOTION();
+      homeStaggerPending = false;
+      const tileStagger = (i) => doStagger ? ` class="quick-tile stagger-in" style="--stagger-delay:${i * 22}ms"` : ` class="quick-tile"`;
 
       const saved = state.lastSession;
       let resumeHtml = '';
@@ -2883,7 +3706,7 @@
           ${resumeHtml}
 
           <div class="quick-grid">
-            <div class="quick-tile" onclick="startUnseenOnly()">
+            <div${tileStagger(0)} onclick="startUnseenOnly()">
               <div class="quick-tile-top">
                 <span class="quick-tile-ico">${SF.newDoc}</span>
                 <span class="quick-tile-count">${ov.unseenGraded}</span>
@@ -2891,7 +3714,7 @@
               <div class="quick-tile-name">未做新题</div>
               <div class="quick-tile-sub">${ov.unseenGraded > 0 ? '专刷未做' : '已全覆盖'}</div>
             </div>
-            <div class="quick-tile" onclick="startWrongFocus()">
+            <div${tileStagger(1)} onclick="startWrongFocus()">
               <div class="quick-tile-top">
                 <span class="quick-tile-ico red">${SF.wrongMark}</span>
                 <span class="quick-tile-count">${ov.activeWrongBook}</span>
@@ -2899,7 +3722,7 @@
               <div class="quick-tile-name">错题本</div>
               <div class="quick-tile-sub">按错误率</div>
             </div>
-            <div class="quick-tile" onclick="startAllRandom()">
+            <div${tileStagger(2)} onclick="startAllRandom()">
               <div class="quick-tile-top">
                 <span class="quick-tile-ico neutral">${SF.shuffle}</span>
                 <span class="quick-tile-count">${ov.gradedTotal}</span>
@@ -2907,7 +3730,7 @@
               <div class="quick-tile-name">随机刷题</div>
               <div class="quick-tile-sub">全库打乱</div>
             </div>
-            <div class="quick-tile" onclick="openMockConfig()">
+            <div${tileStagger(3)} onclick="openMockConfig()">
               <div class="quick-tile-top">
                 <span class="quick-tile-ico green">${SF.timer}</span>
                 <span class="quick-tile-count" style="font-size:13px;color:var(--label-3);font-weight:500;">组卷</span>
@@ -2915,7 +3738,7 @@
               <div class="quick-tile-name">模拟考</div>
               <div class="quick-tile-sub">15/20/30题</div>
             </div>
-            <div class="quick-tile" onclick="startFavs()">
+            <div${tileStagger(4)} onclick="startFavs()">
               <div class="quick-tile-top">
                 <span class="quick-tile-ico orange">${SF.starOff}</span>
                 <span class="quick-tile-count">${ov.favCount}</span>
@@ -2923,7 +3746,7 @@
               <div class="quick-tile-name">收藏</div>
               <div class="quick-tile-sub">重点题目</div>
             </div>
-            <div class="quick-tile" onclick="startNotedQuestions()">
+            <div${tileStagger(5)} onclick="startNotedQuestions()">
               <div class="quick-tile-top">
                 <span class="quick-tile-ico indigo">${SF.note}</span>
                 <span class="quick-tile-count">${ov.noteCount}</span>
@@ -2952,7 +3775,7 @@
             })}
           </div>
 
-          <div class="ios-group" id="chapter-list-group">${buildChapterListHtml()}</div>
+          <div class="ios-group" id="chapter-list-group">${buildChapterListHtml(doStagger, 6)}</div>
         </div>
       `;
 
@@ -3036,7 +3859,7 @@
         const canTapImgZoom = (session.mode === 'practice' && q.answer && (showAns || session.recite)) || session.isExamReview;
 
         return `
-          <div class="${cls}" onclick="chooseOption('${o.origLabel}')">
+          <div class="${cls}" onclick="chooseOption('${o.origLabel}', event)">
             <div class="opt-badge">${badgeContent}</div>
             <div class="opt-body" ${canTapImgZoom ? `onclick="openOptLightbox(${pos}, event)" style="cursor:zoom-in;"` : ''}>
               ${o.images.map(src => `<img src="${src}" alt="选项${o.displayLabel}" loading="eager" />`).join('')}
@@ -3046,11 +3869,19 @@
         `;
       }).join('');
 
+      const metaVisible = showAns || (!q.answer && !!chosenOrig);
+      const metaKey = metaVisible ? `${session.uid}:${session.idx}:1` : null;
+      const shouldBlurFade = metaVisible && lastRevealedKey !== metaKey && !REDUCED_MOTION();
+      lastRevealedKey = metaKey;
+      const bfCls = shouldBlurFade ? ' blur-fade-enter' : '';
+      const isMasterPop = masterPopQid === q.id;
+      masterPopQid = null;
+
       let feedbackHtml = '';
       if (!q.answer) {
         if (chosenOrig) {
           feedbackHtml = `
-            <div class="feedback-row tent">
+            <div class="feedback-row tent${bfCls}">
               <div><span class="fb-main">暂定答案 ${formatAns(chosenOrig)}</span><span class="fb-sub">点其他选项可修改</span></div>
               <button type="button" class="fb-action" onclick="clearTentative('${q.id}')">取消</button>
             </div>
@@ -3064,19 +3895,19 @@
         }
       } else if (showAns) {
         const killAction = (st.wrong > 0 || isActiveWrong(st))
-          ? `<button type="button" class="fb-action" onclick="toggleMastered('${q.id}', event)">${st.mastered ? '移回错题' : '标为已掌握'}</button>`
+          ? `<button type="button" class="fb-action master-btn ${isMasterPop ? 'master-pop' : ''}" onclick="toggleMastered('${q.id}', event)"><span class="master-ico">${st.mastered ? SF.masterUndo : SF.masterCheck}</span><span>${st.mastered ? '移回错题' : '标为已掌握'}</span></button>`
           : '';
 
         if (session.isExamReview && !chosenOrig) {
           feedbackHtml = `
-            <div class="feedback-row err">
+            <div class="feedback-row err${bfCls}">
               <div><span class="fb-main">未作答 · 答案 ${formatAns(q.answer)}</span></div>
               ${killAction}
             </div>
           `;
         } else if (session.recite && !chosenOrig) {
           feedbackHtml = `
-            <div class="feedback-row ok">
+            <div class="feedback-row ok${bfCls}">
               <div><span class="fb-main">答案 ${formatAns(q.answer)}</span></div>
               ${killAction}
             </div>
@@ -3086,14 +3917,14 @@
             ? `<span class="fb-sub">连对 ${st.correctStreak}/${KILL_STREAK_TARGET} 自动斩题</span>`
             : '';
           feedbackHtml = `
-            <div class="feedback-row ok">
+            <div class="feedback-row ok${bfCls}">
               <div><span class="fb-main">回答正确 · 答案 ${formatAns(q.answer)}</span>${streakSub}</div>
               ${killAction}
             </div>
           `;
         } else {
           feedbackHtml = `
-            <div class="feedback-row err">
+            <div class="feedback-row err${bfCls}">
               <div><span class="fb-main">回答错误 · 答案 ${formatAns(q.answer)}</span><span class="fb-sub">你选 ${formatAns(chosenOrig)}</span></div>
               ${killAction}
             </div>
@@ -3134,8 +3965,16 @@
       const answeredCount = session.questions.filter((item, i) => session.answers[i] || (!item.answer && state.tentative[item.id])).length;
       const cardAnimCls = pendingCardAnim || '';
       const starPopCls = starPopPending ? 'star-pop' : '';
+      const roll = counterRoll;
+      counterRoll = null;
       pendingCardAnim = null;
       starPopPending = false;
+
+      const numHtml = buildSlidingNumberHtml(session.idx + 1, roll);
+      const isIsland = !!dynamicIsland;
+      const islandKind = dynamicIsland ? dynamicIsland.kind : 'streak';
+      const islandText = dynamicIsland ? dynamicIsland.text : '';
+      const timerUrgent = session.mode === 'exam' && !session.isExamReview && session.timeLimitSec > 0 && session.timeLeft <= 60;
 
       return `
         <div class="navbar quiz-nav">
@@ -3145,16 +3984,24 @@
               : `<button type="button" class="nav-btn back-btn" onclick="goHome()">${SF.chevLeft}<span>首页</span></button>`}
           </div>
           <div class="nav-center">
-            <span class="nav-counter">${session.idx + 1} / ${session.questions.length}</span>
-            ${session.mode === 'exam' && !session.isExamReview && session.timeLimitSec > 0
-              ? `<span class="nav-timer" id="exam-timer">${formatTime(session.timeLeft)}</span>`
-              : ''}
+            <div class="dynamic-pill ${isIsland ? 'is-island' : ''}" id="dynamic-pill">
+              <div class="dp-layer dp-idle">
+                <span class="nav-counter">${numHtml}<span class="nav-counter-sep">/ ${session.questions.length}</span></span>
+                ${session.mode === 'exam' && !session.isExamReview && session.timeLimitSec > 0
+                  ? `<span class="nav-timer ${timerUrgent ? 'urgent' : ''}" id="exam-timer">${formatTime(session.timeLeft)}</span>`
+                  : ''}
+              </div>
+              <div class="dp-layer dp-island">
+                <span class="dp-ico ${islandKind}" id="dp-island-ico">${getDynamicIslandIcon(islandKind)}</span>
+                <span id="dp-island-txt">${escapeHtml(islandText)}</span>
+              </div>
+            </div>
           </div>
           <div class="nav-side right">
             ${session.mode === 'practice' && !session.isExamReview
               ? `<button type="button" class="nav-btn ${session.recite ? 'pill-active' : 'pill-idle'}" onclick="toggleRecite()">背题</button>`
               : ''}
-            <button type="button" class="nav-btn star-btn ${st.fav ? 'starred' : ''} ${starPopCls}" title="${st.fav ? '取消收藏' : '收藏'}" onclick="toggleFav('${q.id}')">${st.fav ? SF.starOn : SF.starOff}</button>
+            <button type="button" class="nav-btn star-btn ${st.fav ? 'starred' : ''} ${starPopCls}" title="${st.fav ? '取消收藏' : '收藏'}" onclick="toggleFav('${q.id}', event)">${st.fav ? SF.starOn : SF.starOff}</button>
             <button type="button" class="nav-btn" title="设置" onclick="openSettings()">${SF.sliders}</button>
           </div>
         </div>
@@ -3179,7 +4026,7 @@
               <div class="options-list">${optsHtml}</div>
               ${feedbackHtml}
               ${(q.mnemonic && (showAns || (!q.answer && chosenOrig))) ? `
-                <div class="mnemonic-row">
+                <div class="mnemonic-row${bfCls}">
                   <span class="mnemonic-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span>
                   <div><span class="mnemonic-label">口诀</span>${escapeHtml(q.mnemonic)}</div>
                 </div>
@@ -3309,6 +4156,7 @@
         const rate = getErrorRate(st);
         const cls = rate >= 50 ? 'high' : (rate > 0 ? 'mid' : 'low');
         const hasNote = !!(state.notes[q.id] && state.notes[q.id].trim());
+        const isPop = masterPopQid === q.id;
         return `
           <div class="stat-row">
             <div class="stat-row-main" onclick="practiceSingle('${q.id}')">
@@ -3317,13 +4165,14 @@
             </div>
             <div class="stat-row-right">
               <span class="rate-pill ${cls}">${rate}%</span>
-              ${st.wrong > 0 ? `<button type="button" class="ios-btn-sm" onclick="toggleMastered('${q.id}', event)">${st.mastered ? '复原' : '斩题'}</button>` : ''}
+              ${st.wrong > 0 ? `<button type="button" class="ios-btn-sm master-btn ${isPop ? 'master-pop' : ''}" onclick="toggleMastered('${q.id}', event)">${st.mastered ? '复原' : '斩题'}</button>` : ''}
             </div>
           </div>
         `;
       }).join('');
+      masterPopQid = null;
 
-      return `${topCta}<div class="ios-group" style="margin-bottom:4px;">${rows}</div>`;
+      return `<div class="drawer-content-fade">${topCta}<div class="ios-group" style="margin-bottom:4px;">${rows}</div></div>`;
     }
 
     function renderStatsBodyOnly() {
@@ -3334,10 +4183,16 @@
     function buildBackupPanelHtml() {
       if (!showBackupArea) return '';
       return `
-        <div class="ios-group" style="padding:14px 16px;animation:fadeSlideUp 0.2s var(--ease-ios) both;">
+        <div class="ios-group drawer-content-fade" style="padding:14px 16px;">
           <div style="font-size:13px;font-weight:600;color:var(--label-2);margin-bottom:6px;">导出存档码</div>
           <textarea class="backup-box" id="backup-out" readonly>${encodeBackup(state)}</textarea>
-          <button type="button" class="cta-full" style="height:40px;font-size:14.5px;margin:10px 0 16px;" onclick="copyBackup()">复制存档码</button>
+          <button type="button" class="cta-full copy-morph-btn" id="copy-backup-btn" style="height:40px;font-size:14.5px;margin:10px 0 16px;" onclick="copyBackup()">
+            <span class="morph-ico-wrap" aria-hidden="true">
+              <span class="morph-ico morph-ico-default">${SF.copy}</span>
+              <span class="morph-ico morph-ico-done">${SF.check}</span>
+            </span>
+            <span class="copy-morph-label">复制存档码</span>
+          </button>
           <div style="font-size:13px;font-weight:600;color:var(--label-2);margin-bottom:6px;">恢复存档码</div>
           <textarea class="backup-box" id="backup-in" placeholder="粘贴存档码..."></textarea>
           <button type="button" class="bar-btn" style="width:100%;height:40px;font-size:14.5px;margin-top:10px;" onclick="importBackup()">恢复进度与笔记</button>
@@ -3718,19 +4573,22 @@
       panel.addEventListener('touchcancel', onEnd, { passive: true });
     }
 
-    // ================= RENDER LIGHTBOX =================
+    // ================= RENDER LIGHTBOX (IN-PLACE FLIP MORPH) =================
     function renderLightbox(animateIn) {
       const root = document.getElementById('lightbox-root');
       if (!lightbox) {
+        cleanupFlipGhost();
         root.innerHTML = '';
         return;
       }
       const zoomIdx = [1, 1.5, 2].indexOf(lightbox.zoom);
       const zoomPct = Math.round(lightbox.zoom * 100);
       const widthStyle = lightbox.zoom === 1 ? 'max-width:100%;width:auto;' : `width:${zoomPct}%;max-width:none;`;
+      const useFlip = !!(animateIn && !REDUCED_MOTION() && lightbox.sourceRect && isRectInViewport(lightbox.sourceRect));
+      const initCls = useFlip ? 'flip-entering' : (animateIn ? 'entering' : '');
 
       root.innerHTML = `
-        <div class="lb-mask ${animateIn ? 'entering' : ''}" onclick="closeLightbox(event)">
+        <div class="lb-mask ${initCls}" onclick="closeLightbox(event)">
           <div class="lb-panel" onclick="event.stopPropagation()">
             <div class="lb-head">
               <span class="lb-title">${escapeHtml(lightbox.title)}</span>
@@ -3761,12 +4619,66 @@
 
       requestAnimationFrame(() => {
         layoutAllSegments(root, false);
-        if (animateIn) {
-          requestAnimationFrame(() => {
-            const mask = root.querySelector('.lb-mask');
-            if (mask) mask.classList.remove('entering');
-          });
+        if (!animateIn || !lightbox) return;
+        const mask = root.querySelector('.lb-mask');
+        if (!mask) return;
+
+        if (useFlip) {
+          const imgs = root.querySelectorAll('#lb-img-wrap img');
+          const toImg = imgs[lightbox.sourceImgIndex] || imgs[0];
+          const toRect = toImg ? toImg.getBoundingClientRect() : null;
+          const fromRect = lightbox.sourceRect;
+
+          if (toImg && toRect && toRect.width >= 4 && toRect.height >= 4 && fromRect) {
+            const ghost = document.createElement('div');
+            ghost.className = 'lb-flip-ghost';
+            ghost.style.left = `${toRect.left.toFixed(2)}px`;
+            ghost.style.top = `${toRect.top.toFixed(2)}px`;
+            ghost.style.width = `${toRect.width.toFixed(2)}px`;
+            ghost.style.height = `${toRect.height.toFixed(2)}px`;
+            const dx = fromRect.left - toRect.left;
+            const dy = fromRect.top - toRect.top;
+            const sx = fromRect.width / toRect.width;
+            const sy = fromRect.height / toRect.height;
+            ghost.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0) scale(${sx.toFixed(4)}, ${sy.toFixed(4)})`;
+            const gImg = document.createElement('img');
+            gImg.src = toImg.getAttribute('src') || '';
+            gImg.alt = '';
+            ghost.appendChild(gImg);
+            document.body.appendChild(ghost);
+            activeFlipGhost = ghost;
+
+            toImg.style.visibility = 'hidden';
+            activeFlipHiddenEls = [toImg];
+            if (lightbox.sourceEl && document.contains(lightbox.sourceEl)) {
+              lightbox.sourceEl.style.visibility = 'hidden';
+              activeFlipHiddenEls.push(lightbox.sourceEl);
+            }
+
+            void ghost.offsetWidth;
+            ghost.style.transition = 'transform 0.34s cubic-bezier(0.32, 0.72, 0, 1), box-shadow 0.3s ease, border-radius 0.34s ease';
+            ghost.style.transform = 'translate3d(0, 0, 0) scale(1, 1)';
+            ghost.style.boxShadow = '0 0 0 rgba(0, 0, 0, 0)';
+            ghost.style.borderRadius = '0px';
+            mask.classList.remove('flip-entering');
+
+            lbOpenTimer = setTimeout(() => {
+              cleanupFlipGhost();
+            }, 355);
+            return;
+          }
+
+          // Fallback if destination image hasn't laid out yet
+          mask.classList.remove('flip-entering');
+          mask.classList.add('entering');
+          void mask.offsetWidth;
+          mask.classList.remove('entering');
+          return;
         }
+
+        requestAnimationFrame(() => {
+          if (mask) mask.classList.remove('entering');
+        });
       });
     }
 
@@ -3887,17 +4799,23 @@
     window.openSettings = () => { showBackupArea = false; openSheet('settings'); };
 
     window.toggleBackupArea = () => {
-      showBackupArea = !showBackupArea;
-      const wrap = document.getElementById('settings-backup-wrap');
-      const txt = document.getElementById('backup-toggle-txt');
-      if (wrap) wrap.innerHTML = buildBackupPanelHtml();
-      if (txt) txt.textContent = showBackupArea ? '收起' : '展开';
+      animateDrawerHeight(() => {
+        showBackupArea = !showBackupArea;
+        const wrap = document.getElementById('settings-backup-wrap');
+        const txt = document.getElementById('backup-toggle-txt');
+        if (wrap) wrap.innerHTML = buildBackupPanelHtml();
+        if (txt) txt.textContent = showBackupArea ? '收起' : '展开';
+      });
     };
 
     window.setStatsTab = (t, idx) => {
       statsTab = t;
       slideSegmentThumb('stats-seg', idx);
-      renderStatsBodyOnly();
+      const scrollEl = document.getElementById('vaul-scroll');
+      if (scrollEl) scrollEl.scrollTop = 0;
+      animateDrawerHeight(() => {
+        renderStatsBodyOnly();
+      });
     };
 
     window.openMockConfig = () => {
@@ -3966,11 +4884,15 @@
     };
 
     window.reviewExamIndex = (i) => {
+      clearDynamicIsland();
+      cleanupFlipGhost();
       session.isExamReview = true;
       session.mode = 'practice';
       session.recite = false;
       session.idx = i;
       lastInteraction = null;
+      counterRoll = null;
+      lastRevealedKey = null;
       pendingCardAnim = 'enter-right';
       view = 'quiz';
       render();
@@ -3979,9 +4901,13 @@
 
     window.backToExamResult = () => {
       flushUnsavedNote();
+      clearDynamicIsland();
+      cleanupFlipGhost();
       resetVaulImmediate();
       view = 'examResult';
       lightbox = null;
+      counterRoll = null;
+      lastRevealedKey = null;
       render();
       window.scrollTo(0, 0);
     };
@@ -4013,13 +4939,18 @@
     window.goHome = () => {
       flushUnsavedNote();
       clearTimers();
+      clearDynamicIsland();
+      cleanupFlipGhost();
       resetVaulImmediate();
       if (session && view === 'quiz' && !session.isExamReview) {
         persistCurrentSession();
       }
       view = 'home';
+      homeStaggerPending = true;
       lightbox = null;
       lastInteraction = null;
+      counterRoll = null;
+      lastRevealedKey = null;
       render();
       window.scrollTo(0, 0);
     };
@@ -4055,7 +4986,11 @@
     window.openStemLightbox = (e) => {
       if (!session) return;
       const q = session.questions[session.idx];
-      openLightbox(`第 ${session.idx + 1} 题 · 题干`, q.stemImages || [], e);
+      const box = e && e.currentTarget ? e.currentTarget : null;
+      const imgs = box ? Array.from(box.querySelectorAll('img')) : [];
+      const clickedImg = (e && e.target && e.target.tagName === 'IMG') ? e.target : (imgs[0] || null);
+      const srcIdx = clickedImg ? Math.max(0, imgs.indexOf(clickedImg)) : 0;
+      openLightbox(`第 ${session.idx + 1} 题 · 题干`, q.stemImages || [], e, clickedImg, srcIdx);
     };
     window.openOptLightbox = (pos, e) => {
       if (!session) return;
@@ -4063,8 +4998,12 @@
       const { list, isShuffled } = getDisplayOptions(q, session.idx);
       const opt = list[pos];
       if (!opt) return;
+      const itemEl = e && e.currentTarget ? e.currentTarget.closest('.opt-item') : null;
+      const imgs = itemEl ? Array.from(itemEl.querySelectorAll('.opt-body img')) : [];
+      const clickedImg = (e && e.target && e.target.tagName === 'IMG') ? e.target : (imgs[0] || null);
+      const srcIdx = clickedImg ? Math.max(0, imgs.indexOf(clickedImg)) : 0;
       const label = `选项 ${opt.displayLabel}${isShuffled ? `（原 ${opt.origLabel}）` : ''}`;
-      openLightbox(label, opt.images || [], e);
+      openLightbox(label, opt.images || [], e, clickedImg, srcIdx);
     };
 
     window.cancelEditNote = (qid) => {
@@ -4076,17 +5015,20 @@
       renderMainView();
     };
 
-    function copyTextToClipboard(text, okMsg) {
+    function copyTextToClipboard(text, okMsg, onSuccess) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text)
-          .then(() => showToast(okMsg, 'ok'))
-          .catch(() => fallbackCopy(text, okMsg));
+          .then(() => {
+            showToast(okMsg, 'ok');
+            if (typeof onSuccess === 'function') onSuccess();
+          })
+          .catch(() => fallbackCopy(text, okMsg, onSuccess));
       } else {
-        fallbackCopy(text, okMsg);
+        fallbackCopy(text, okMsg, onSuccess);
       }
     }
 
-    function fallbackCopy(text, okMsg) {
+    function fallbackCopy(text, okMsg, onSuccess) {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -4096,16 +5038,33 @@
       try {
         document.execCommand('copy');
         showToast(okMsg, 'ok');
+        if (typeof onSuccess === 'function') onSuccess();
       } catch (e) {
         showToast('请长按文本框手动复制', 'info');
       }
       document.body.removeChild(ta);
     }
 
+    function triggerCopyBackupMorph() {
+      const btn = document.getElementById('copy-backup-btn');
+      if (!btn) return;
+      const lbl = btn.querySelector('.copy-morph-label');
+      btn.classList.remove('is-copied');
+      void btn.offsetWidth;
+      btn.classList.add('is-copied');
+      if (lbl) lbl.textContent = '已复制存档码';
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        if (!document.contains(btn)) return;
+        btn.classList.remove('is-copied');
+        if (lbl) lbl.textContent = '复制存档码';
+      }, 1500);
+    }
+
     window.copyBackup = () => {
       const el = document.getElementById('backup-out');
       if (!el) return;
-      copyTextToClipboard(el.value, '存档码已复制');
+      copyTextToClipboard(el.value, '存档码已复制', triggerCopyBackupMorph);
     };
 
     window.importBackup = () => {
