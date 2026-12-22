@@ -2177,7 +2177,7 @@
           ungradedTotal++;
           if (state.tentative[q.id]) tentativeCount++;
         }
-        if (state.notes[q.id] && state.notes[q.id].trim()) noteCount++;
+        if ((state.notes[q.id] && state.notes[q.id].trim()) || (q.mnemonic && q.mnemonic.trim())) noteCount++;
         if (!st) continue;
         totalAttempts += st.attempts;
         totalWrong += st.wrong;
@@ -3869,12 +3869,12 @@
     };
 
     window.startNotedQuestions = () => {
-      const qs = ALL_QUESTIONS.filter(q => state.notes[q.id] && state.notes[q.id].trim());
+      const qs = ALL_QUESTIONS.filter(q => (state.notes[q.id] && state.notes[q.id].trim()) || (q.mnemonic && q.mnemonic.trim()));
       if (!qs.length) {
-        showToast('还没有写过笔记', 'info');
+        showToast('暂无笔记与口诀', 'info');
         return;
       }
-      startSession({ title: '笔记', questions: qs, mode: 'practice' });
+      startSession({ title: '口诀与笔记', questions: qs, mode: 'practice', recite: true });
     };
 
     window.practiceSingle = (qid) => {
@@ -4326,7 +4326,7 @@
     document.addEventListener('touchcancel', finishCardDrag, { passive: true });
 
     // ================= BOOTSTRAP =================
-    fetch('questions.json')
+    fetch('questions.json?v=20261222_m2')
       .then(r => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();
