@@ -926,6 +926,31 @@
     .feedback-row.err { background: var(--red-tint); color: var(--red); }
     .feedback-row.tent { background: var(--indigo-tint); color: var(--indigo); }
     .feedback-row.neutral { background: #F2F2F7; color: var(--label-2); }
+    .mnemonic-row {
+      margin-top: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #F5F7FA;
+      border: 0.5px solid rgba(60, 60, 67, 0.1);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--label-1);
+      animation: fbIn 0.28s var(--spring-sheet) both;
+    }
+    .mnemonic-ico {
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: var(--blue);
+      display: inline-flex;
+    }
+    .mnemonic-label {
+      font-weight: 600;
+      color: var(--blue);
+      margin-right: 4px;
+    }
 
     .fb-main { font-weight: 600; }
     .fb-sub { font-size: 12px; font-weight: 400; opacity: 0.85; margin-left: 6px; }
@@ -3153,6 +3178,12 @@
 
               <div class="options-list">${optsHtml}</div>
               ${feedbackHtml}
+              ${(q.mnemonic && (showAns || (!q.answer && chosenOrig))) ? `
+                <div class="mnemonic-row">
+                  <span class="mnemonic-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span>
+                  <div><span class="mnemonic-label">口诀</span>${escapeHtml(q.mnemonic)}</div>
+                </div>
+              ` : ''}
             </div>
           </div>
 
