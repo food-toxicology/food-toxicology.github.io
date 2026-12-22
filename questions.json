@@ -1,0 +1,5089 @@
+[
+  {
+    "id": "4477511",
+    "title": "第2章 毒理学基础 小测",
+    "showAnswer": true,
+    "count": 25,
+    "questions": [
+      {
+        "id": "4477511_1",
+        "quizId": "4477511",
+        "index": 1,
+        "score": 4,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_1_c2943cc4a06b.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_1_069eab50fbae.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_1_c5d3458cfcbb.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_1_05e031af4567.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_1_57b3dc0d7fe4.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_2",
+        "quizId": "4477511",
+        "index": 2,
+        "score": 4,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4477511_2_2c1d954a5609.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_2_65ece6feb288.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_2_7e57075db8da.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_2_4b3bee2a877c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_2_5322fa092fc2.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_3",
+        "quizId": "4477511",
+        "index": 3,
+        "score": 4,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4477511_3_db41e42de4ed.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_3_a8d8ddbdd5a4.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_3_5227536cb6e2.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_3_70ae81e9760c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_3_42045fb5421b.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_4",
+        "quizId": "4477511",
+        "index": 4,
+        "score": 4,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4477511_4_17f5cd596b0f.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_4_6adf5375d81f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_4_ed5a72b5d1cf.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_4_7040363ab72b.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_4_99d207f0dbc7.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_5",
+        "quizId": "4477511",
+        "index": 5,
+        "score": 4,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_5_936b7cca869e.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_5_7da870f70e22.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_5_879c6b77358f.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_5_4262ff51eb4a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_5_dbed0b216733.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_6",
+        "quizId": "4477511",
+        "index": 6,
+        "score": 4,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4477511_6_cf5d349f9ab2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_6_99509afc0772.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_6_654862380061.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_6_541df9380e16.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_6_90ec720bc7fc.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_7",
+        "quizId": "4477511",
+        "index": 7,
+        "score": 4,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_7_337ed7d962c0.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_7_a64d8971f995.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_7_29c3255af78c.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_7_8bd4900d4395.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_3_a8d8ddbdd5a4.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_8",
+        "quizId": "4477511",
+        "index": 8,
+        "score": 4,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_8_76b0fe18be88.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_8_5fa66811059f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_8_ae8f0887fab4.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_8_0cd1fc43b20c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_8_059c248ed96e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_9",
+        "quizId": "4477511",
+        "index": 9,
+        "score": 4,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4477511_9_db5c15a2c3b3.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_9_bd9b6d4f29c5.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_9_fa7f23646534.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_9_0312d28b151a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_9_52bbc330d418.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_10",
+        "quizId": "4477511",
+        "index": 10,
+        "score": 4,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_10_5d95b84ecf88.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_10_31ebd1d3a7c5.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_10_c526fda9bbe6.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_10_637d169e3411.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_10_97e018ab0523.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_11",
+        "quizId": "4477511",
+        "index": 11,
+        "score": 4,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_11_09251234f2a8.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_11_c90200ede65e.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_11_a65efb4258d5.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_11_6fb3e4d302dd.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_11_43f84769b7bd.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_12",
+        "quizId": "4477511",
+        "index": 12,
+        "score": 4,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_12_8fe305ee254f.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_12_74be60241628.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_12_44605434b728.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_12_f489b7501197.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_12_e266e4630e2b.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_13",
+        "quizId": "4477511",
+        "index": 13,
+        "score": 4,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_13_25c049a108b1.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_13_efd29dba010d.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_13_6add940cfa1d.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_13_52050cf27dbb.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_13_bd69da11d8d2.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_14",
+        "quizId": "4477511",
+        "index": 14,
+        "score": 4,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_14_fed8d9838571.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_14_af0ee65fe24f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_14_33867c0cf987.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_14_8c47b6dd03c5.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_14_ed62c7c61cd6.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_15",
+        "quizId": "4477511",
+        "index": 15,
+        "score": 4,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_15_92d05148d9d0.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_15_4bffc6ddbc4a.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_15_22d3f24699e1.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_15_333ff6e99b29.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_15_0a823115d73b.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_16",
+        "quizId": "4477511",
+        "index": 16,
+        "score": 4,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4477511_16_7ddc05265f9a.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_16_eed1a426670c.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_16_00c02301cdb6.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_16_65feb91702fe.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_16_5d346281f68f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_17",
+        "quizId": "4477511",
+        "index": 17,
+        "score": 4,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4477511_17_39d76ec793e2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_17_8cb82248f9bb.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_17_35d0b83ef687.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_17_a112e2d9316f.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_17_32ffcb1c4b41.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_18",
+        "quizId": "4477511",
+        "index": 18,
+        "score": 4,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4477511_18_d9895bfeed8f.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_18_bf769d2ebd8b.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_18_024feb2a0161.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4477511_18_9612819aaaa8.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4477511_18_951767ed21a1.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_19",
+        "quizId": "4477511",
+        "index": 19,
+        "score": 4,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_19_f786b5372f41.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_19_495066947886.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_19_bc6fdad2e22c.png",
+              "assets/q/4477511_19_7fb6b26a486e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_20",
+        "quizId": "4477511",
+        "index": 20,
+        "score": 4,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_20_5e51d5287276.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_19_495066947886.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_19_bc6fdad2e22c.png",
+              "assets/q/4477511_19_7fb6b26a486e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_21",
+        "quizId": "4477511",
+        "index": 21,
+        "score": 4,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_21_e32ab35250e5.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_19_495066947886.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_19_bc6fdad2e22c.png",
+              "assets/q/4477511_19_7fb6b26a486e.png",
+              "assets/q/4477511_19_7fb6b26a486e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_22",
+        "quizId": "4477511",
+        "index": 22,
+        "score": 4,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4477511_22_52ee45e221ff.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_19_495066947886.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_19_bc6fdad2e22c.png",
+              "assets/q/4477511_19_7fb6b26a486e.png",
+              "assets/q/4477511_19_7fb6b26a486e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_23",
+        "quizId": "4477511",
+        "index": 23,
+        "score": 4,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_23_137721fed1d0.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_19_495066947886.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_19_bc6fdad2e22c.png",
+              "assets/q/4477511_19_7fb6b26a486e.png",
+              "assets/q/4477511_19_7fb6b26a486e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_24",
+        "quizId": "4477511",
+        "index": 24,
+        "score": 4,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_24_de314a3430fc.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_19_495066947886.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_19_bc6fdad2e22c.png",
+              "assets/q/4477511_19_7fb6b26a486e.png",
+              "assets/q/4477511_19_7fb6b26a486e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4477511_25",
+        "quizId": "4477511",
+        "index": 25,
+        "score": 4,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4477511_25_4019b458ddcd.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4477511_19_495066947886.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4477511_19_bc6fdad2e22c.png",
+              "assets/q/4477511_19_7fb6b26a486e.png",
+              "assets/q/4477511_19_7fb6b26a486e.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4480614",
+    "title": "第3、4章 生物转运转化 小测",
+    "showAnswer": true,
+    "count": 30,
+    "questions": [
+      {
+        "id": "4480614_1",
+        "quizId": "4480614",
+        "index": 1,
+        "score": 1,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_1_c4d7ceae0be5.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_1_c6d380bc6301.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_1_df0258fb2063.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_1_df618bb63891.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_1_51887ba15d82.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_2",
+        "quizId": "4480614",
+        "index": 2,
+        "score": 1,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_2_98b0834c5911.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_2_c3d0eab47414.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_2_5ac6a02ce38f.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_2_487b1f367413.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_2_15740a022c30.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_3",
+        "quizId": "4480614",
+        "index": 3,
+        "score": 3,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_3_b14e4562e553.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_3_5f75bc884073.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_3_d25c0b78db63.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_3_e0de75844e90.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_3_15bbfa9a7adc.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_4",
+        "quizId": "4480614",
+        "index": 4,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_4_123514db6635.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_4_d3f922fff143.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_4_43adb32aed09.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_4_ea1fcddf453a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_4_68bbcfd73eae.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_5",
+        "quizId": "4480614",
+        "index": 5,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_5_b5fb50f3040a.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_5_1dfaf8da44cb.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_5_d9d872c1d99e.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_5_6d6d8ac0434a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_5_b43fd8ea4e4e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_6",
+        "quizId": "4480614",
+        "index": 6,
+        "score": 1,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4480614_6_9d5dd0082b6d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_6_87a98556e541.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_6_24d138db2586.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_6_bb1ab685f900.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_6_f4c8951aa7a0.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_7",
+        "quizId": "4480614",
+        "index": 7,
+        "score": 1,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_7_54c09ef7282c.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_7_7252bcc56afb.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_7_300c488f1e42.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_7_264512c165c5.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_7_825a54078326.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_8",
+        "quizId": "4480614",
+        "index": 8,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4480614_8_ae8cf9abadd9.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_8_a899c76c5224.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_8_d4e2777935ef.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_8_187acf7a700f.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_8_a790f8693b63.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_9",
+        "quizId": "4480614",
+        "index": 9,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_9_fbb2c18c62ab.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_9_0b5d7bf62e57.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_9_c433a0a349c1.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_9_3f5d524e5e45.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_9_898bb823750c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_10",
+        "quizId": "4480614",
+        "index": 10,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4480614_10_040bed51ef6b.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_10_5ded3f9aa634.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_10_923fa50b331c.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_10_4b926cf9c742.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_10_99d86334e019.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_11",
+        "quizId": "4480614",
+        "index": 11,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_11_3f559754f341.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_11_eaa7ce793100.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_11_04f4285ffb58.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_11_3708db46290c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_11_dc585be89757.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_12",
+        "quizId": "4480614",
+        "index": 12,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4480614_12_f91cab26f29a.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_12_adcda2b2865a.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_12_f0e9fbefca43.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_12_4785e3a39186.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_12_bcab69534a9f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_13",
+        "quizId": "4480614",
+        "index": 13,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_13_49ee711bf16b.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_13_bf5505aa65c5.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_13_40af75dd5bf2.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_13_8096214da08b.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_13_9fe1588143e1.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_14",
+        "quizId": "4480614",
+        "index": 14,
+        "score": 1,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_14_99bcaea5d005.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_14_1c553eb7d7e5.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_14_92a8da12ed32.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_14_57a80122b177.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_14_e62c62d1d2cf.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_15",
+        "quizId": "4480614",
+        "index": 15,
+        "score": 1,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_15_fdf78af89f33.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_15_a6aaed6084c6.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_15_7676ee742e4e.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_15_e898d796fa3d.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_15_4259abde0a4a.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_16",
+        "quizId": "4480614",
+        "index": 16,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4480614_16_d1d627954429.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_16_d0390c26aef1.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_16_d0d8527243a7.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_16_e45d5f50f0a4.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_16_1ff5b070eb5c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_17",
+        "quizId": "4480614",
+        "index": 17,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_17_86e556697d1d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_17_2c857c261eb0.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_17_88d0fc030693.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_17_c38b73cc6060.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_17_cd2c78a6fc80.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_18",
+        "quizId": "4480614",
+        "index": 18,
+        "score": 1,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_18_b61015de441f.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_18_ce912bb69b60.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_18_56a94dcb1634.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_19",
+        "quizId": "4480614",
+        "index": 19,
+        "score": 1,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_19_ce3604dbe946.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_19_93f127fc4251.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_19_1514c5db03c4.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_20",
+        "quizId": "4480614",
+        "index": 20,
+        "score": 1,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_20_8ad04820c718.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_20_886dffef3f74.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_20_0d499d5cfd25.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_21",
+        "quizId": "4480614",
+        "index": 21,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4480614_21_b8d171f3accd.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_21_5880901d33e1.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_21_b7b757feb242.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_21_069f0679cfd4.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_21_cff74bf65c8f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_22",
+        "quizId": "4480614",
+        "index": 22,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_22_b67aa7a8dae4.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_22_108bbe37e83e.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_22_83ece96d9162.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_22_7fc8d114a1f3.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_22_d84ef9c05c2e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_23",
+        "quizId": "4480614",
+        "index": 23,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_23_f2a4870113e8.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_23_f53af54bf718.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_23_abca7e0fdfb1.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_23_b84e7f4aad9d.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_23_cf71ab96265f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_24",
+        "quizId": "4480614",
+        "index": 24,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4480614_24_abbf53e8f828.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_24_b2e0e64ed176.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_24_dc9af197b390.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_24_7716745ed7a7.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_24_23dd0d67cc1e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_25",
+        "quizId": "4480614",
+        "index": 25,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_25_7948efad3356.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_25_8b12d8812090.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_25_c90ef1c51c97.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_25_6285bbeaa7d8.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_25_675ea82de678.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_26",
+        "quizId": "4480614",
+        "index": 26,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4480614_26_fe366f216eec.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_26_9ee80256f595.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_26_f94aba841d40.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_26_1edec230e880.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_26_0535b4e65733.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_27",
+        "quizId": "4480614",
+        "index": 27,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4480614_27_25356386baa9.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_27_590f2f5a1897.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_27_ac3684b30aa3.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4480614_27_bc86d42748ef.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4480614_27_00b104545acd.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_28",
+        "quizId": "4480614",
+        "index": 28,
+        "score": 1,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_28_1e617bf0be06.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_28_0ca435e1bce5.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_28_a0d80b9d80ff.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_29",
+        "quizId": "4480614",
+        "index": 29,
+        "score": 1,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4480614_29_e59cbc867efe.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_29_7e14f2a2dd3f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_29_78b4f7f72e7f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4480614_30",
+        "quizId": "4480614",
+        "index": 30,
+        "score": 1,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4480614_30_4749a7c5afd9.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4480614_30_165cd0d12abe.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4480614_30_94d2cda6d44d.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4496280",
+    "title": "第5章 致突变小测",
+    "showAnswer": true,
+    "count": 18,
+    "questions": [
+      {
+        "id": "4496280_1",
+        "quizId": "4496280",
+        "index": 1,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_1_fdc17dc6803a.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_1_47449c87641d.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_1_8a9add538023.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_1_76b7b7519ffa.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_1_7f01abe4cd81.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_2",
+        "quizId": "4496280",
+        "index": 2,
+        "score": 5,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4496280_2_c425c5765ac2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_2_43fb414ea4a9.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_2_9f982eb03f72.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_3",
+        "quizId": "4496280",
+        "index": 3,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4496280_3_c001ef0c9343.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_3_a08a57788e9b.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_3_82cf4ee87268.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_3_bcbf418a6f1e.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_3_511c5d7079a3.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_4",
+        "quizId": "4496280",
+        "index": 4,
+        "score": 6,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4496280_4_4a2daa77a144.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_4_901bb509166c.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_4_56e69dc3d401.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_4_5cc9263fde88.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_4_2a270d71c19b.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_5",
+        "quizId": "4496280",
+        "index": 5,
+        "score": 6,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_5_40ead765ac1d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_5_be80ea18a093.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_5_d9358047e16b.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_5_f35f81e7cda0.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_5_d99644935b59.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_6",
+        "quizId": "4496280",
+        "index": 6,
+        "score": 6,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_6_025e15754cfe.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_6_9d5402fadc9f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_6_93e7ee164956.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_6_1c2681fdf3af.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_6_e31380df1f4c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_7",
+        "quizId": "4496280",
+        "index": 7,
+        "score": 6,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_7_d8d6b12fb424.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_7_a5ee5887bf1f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_7_4778299c5c78.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_7_fa1063bc1d22.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_7_a6da4cc714d0.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_8",
+        "quizId": "4496280",
+        "index": 8,
+        "score": 6,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4496280_8_96ee67904a3e.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_8_bdf9c4d382fa.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_8_1a5095e51dbe.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_8_34188284fabc.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_8_7e891778dfd2.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_9",
+        "quizId": "4496280",
+        "index": 9,
+        "score": 6,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_9_599a7ccff325.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_9_2741dfb63db3.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_9_ea3bf86e5184.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_9_167d9032196d.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_9_ac92bcabe081.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_10",
+        "quizId": "4496280",
+        "index": 10,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4496280_10_de9597b0eee4.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_10_31478a5d4543.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_10_63b1028e1208.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_10_270ba5ae4abf.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_10_e411d32672ee.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_11",
+        "quizId": "4496280",
+        "index": 11,
+        "score": 6,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_11_2b130abf2f1a.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_11_faf274114961.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_11_ef20d6e5c7ab.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_11_fbdcafdc6e7c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_11_55aac810d1fb.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_12",
+        "quizId": "4496280",
+        "index": 12,
+        "score": 6,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4496280_12_936b37498cdd.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_12_9177c3dea242.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_12_b338ac922398.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_12_93e53bec7f5d.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_12_3f39048dee35.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_13",
+        "quizId": "4496280",
+        "index": 13,
+        "score": 6,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4496280_13_e44d9f23e064.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_13_4ed0aad03e86.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_13_bc7f1da56ac9.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_13_7528f3a6ef7b.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_13_a0947780981c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_14",
+        "quizId": "4496280",
+        "index": 14,
+        "score": 5,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4496280_14_46969df8531d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_14_beccfef5c339.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_14_30aed3562803.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_15",
+        "quizId": "4496280",
+        "index": 15,
+        "score": 6,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_15_95586cc5d499.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_15_8fa43fdcc3e9.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_15_3e54995c4732.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_15_666ac849770a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_15_308bdeb5d7dc.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_16",
+        "quizId": "4496280",
+        "index": 16,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4496280_16_a1d4ddd02a19.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_16_d271fdb15ac9.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_16_eae1fb8e5215.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4496280_16_acdbd19f5956.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4496280_16_c949590bc488.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_17",
+        "quizId": "4496280",
+        "index": 17,
+        "score": 5,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4496280_17_eb6dd3bd29b2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_17_d7e20444fecf.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_17_6298912b3b81.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4496280_18",
+        "quizId": "4496280",
+        "index": 18,
+        "score": 5,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4496280_18_a071e272a2f9.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4496280_18_c0a90eb6a782.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4496280_18_7892cfabbb59.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4502342",
+    "title": "第6章 外源化学物生殖毒性小测",
+    "showAnswer": true,
+    "count": 14,
+    "questions": [
+      {
+        "id": "4502342_1",
+        "quizId": "4502342",
+        "index": 1,
+        "score": 8,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4502342_1_60fa7776b3ba.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_1_2637dd072b79.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_1_872e24c7a12e.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_1_7137ae75f86d.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_1_fd991efa4098.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_2",
+        "quizId": "4502342",
+        "index": 2,
+        "score": 6,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4502342_2_663d363fd618.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_2_ff606d75538f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_2_de90340f4b25.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_2_52fea9b16520.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_2_d466240515b7.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_3",
+        "quizId": "4502342",
+        "index": 3,
+        "score": 10,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4502342_3_9178c2de52d0.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_3_9a0c494cd2c3.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_3_27eb8c46df24.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_3_009b2a80448c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_3_16fe75f4607d.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_4",
+        "quizId": "4502342",
+        "index": 4,
+        "score": 10,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4502342_4_3f3ea74c2877.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_4_61b566f080f5.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_4_e5589f9292cd.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_4_d6248c73ea6f.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_4_5da69b14d1c9.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_5",
+        "quizId": "4502342",
+        "index": 5,
+        "score": 8,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4502342_5_b9af3b220bce.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_5_26e070a7c8d7.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_5_a21865d5f0e7.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_5_98d15c7edce8.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_5_e0da62541a2d.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_6",
+        "quizId": "4502342",
+        "index": 6,
+        "score": 10,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4502342_6_17fd35e26932.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_6_4ebba9d7c649.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_6_645fc1643b2b.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_6_06d9a3d61011.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_6_d83fd4d7267b.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_7",
+        "quizId": "4502342",
+        "index": 7,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4502342_7_c0c9d600819c.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_7_e19da1c9da7f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_7_bfe17cf74499.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_7_88db7a27fdd9.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_7_6c3e44c57f14.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_8",
+        "quizId": "4502342",
+        "index": 8,
+        "score": 5,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4502342_8_07ed115992dd.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_8_f03d65e2ccfe.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_8_ce5682166165.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_9",
+        "quizId": "4502342",
+        "index": 9,
+        "score": 10,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4502342_9_7aebb4317800.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_9_5810e3ef691c.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_9_c77f0756c27e.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_9_bafeb2291e53.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_9_d9bb13190636.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_10",
+        "quizId": "4502342",
+        "index": 10,
+        "score": 5,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4502342_10_2bc196b6c777.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_10_5556dc13d6e0.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_10_3fa4f85bc354.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_11",
+        "quizId": "4502342",
+        "index": 11,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4502342_11_2dae331bcfec.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_11_8355cfe89705.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_11_efae6008476e.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_11_faa62483c29a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_11_62b56ddbfeec.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_12",
+        "quizId": "4502342",
+        "index": 12,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4502342_12_966264fb7768.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_12_afbe086d40e6.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_12_065755053867.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_12_20e34967aec7.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_12_0eef7e8c8dd4.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_13",
+        "quizId": "4502342",
+        "index": 13,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4502342_13_d3953b290be7.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_13_00aad578c6fc.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_13_7f1f36db0ca1.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_13_25ebbac9ba95.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_13_27cfaa4c5408.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4502342_14",
+        "quizId": "4502342",
+        "index": 14,
+        "score": 8,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4502342_14_94b73bc8f10c.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4502342_14_f9f26c6f7e59.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4502342_14_f24be2972327.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4502342_14_4ae7ad165bcf.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4502342_14_46f3cab10921.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4509958",
+    "title": "第7章 外源化学物的致癌毒性小测",
+    "showAnswer": true,
+    "count": 10,
+    "questions": [
+      {
+        "id": "4509958_1",
+        "quizId": "4509958",
+        "index": 1,
+        "score": 10,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4509958_1_dfbac9ec5c1e.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_1_e75834f0f4d3.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_1_820ffeaf6ef4.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_1_f7cd296c9a12.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_1_a94fbdec398f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_2",
+        "quizId": "4509958",
+        "index": 2,
+        "score": 10,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4509958_2_2cbcbdc3b4cd.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_2_7bf4c3b363cc.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_2_be2f9af01401.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_2_5cf10c6a6f9d.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_2_bc6e07c22f9a.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_3",
+        "quizId": "4509958",
+        "index": 3,
+        "score": 10,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4509958_3_c6abd8cebb7c.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_3_023e09d7af16.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_3_636bc11a38b0.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_3_de56c88186b5.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_3_957609bf99c8.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_4",
+        "quizId": "4509958",
+        "index": 4,
+        "score": 10,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4509958_4_5d785a5191e6.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_4_dd0e2496f207.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_4_762f28eb5f74.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_4_e42ab5f81377.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_4_cd1f49bbc8a0.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_5",
+        "quizId": "4509958",
+        "index": 5,
+        "score": 10,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4509958_5_7ef97d161b25.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_5_c826d2bef358.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_5_6a27b3cabd5f.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_5_20e5d32c8264.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_5_4c8a846cfa48.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_6",
+        "quizId": "4509958",
+        "index": 6,
+        "score": 10,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4509958_6_6a49933dc2c0.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_6_02133cf01633.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_6_d02d6bbd55ca.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_6_6d002fdab812.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_6_9edc2125b200.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_7",
+        "quizId": "4509958",
+        "index": 7,
+        "score": 10,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4509958_7_7a1a342ef98a.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_7_852e0445a995.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_7_e91fb71550bb.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_7_35487ca488ee.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_7_b3d80d5cf513.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_8",
+        "quizId": "4509958",
+        "index": 8,
+        "score": 10,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4509958_8_146a3c651806.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_8_3e0d15338b7f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_8_c562b1e53fe2.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4509958_8_06098c1f4883.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4509958_8_e73ae18a1f7b.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_9",
+        "quizId": "4509958",
+        "index": 9,
+        "score": 10,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4509958_9_60e6fee3263f.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_9_6990ecc775b5.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_9_11117f33436f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4509958_10",
+        "quizId": "4509958",
+        "index": 10,
+        "score": 10,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4509958_10_1c736ab6f34c.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4509958_10_0307abcb9be4.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4509958_10_b4316475225b.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4513097",
+    "title": "第8章 一般毒性作用小测",
+    "showAnswer": true,
+    "count": 20,
+    "questions": [
+      {
+        "id": "4513097_1",
+        "quizId": "4513097",
+        "index": 1,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4513097_1_318663af27cb.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_1_4278b802e7ed.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_1_90979ee1dbcd.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_1_7b87665ff49f.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_1_2ca415c8109e.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_2",
+        "quizId": "4513097",
+        "index": 2,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4513097_2_4ab1106eea6d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_2_ecc9f1dacfe1.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_2_c3e10cd8553c.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_2_6e1f0255f9f4.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_2_6de9ad13848f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_3",
+        "quizId": "4513097",
+        "index": 3,
+        "score": 5,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4513097_3_ed5909229a7c.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_3_f76499533028.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_3_2d65c4d17775.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_4",
+        "quizId": "4513097",
+        "index": 4,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4513097_4_e29d1c4572a2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_4_7e0a2ad6e947.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_4_939d252fe6da.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_4_56c36f6e52f2.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_4_3a7fc1d6ac39.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_5",
+        "quizId": "4513097",
+        "index": 5,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4513097_5_a102d5c7f187.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_5_b14565ebbf27.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_5_65e827083d16.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_5_47daf29d2757.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_5_3cf83b0e0baf.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_6",
+        "quizId": "4513097",
+        "index": 6,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4513097_6_d6771ebc4700.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_6_54ef1065e91e.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_6_05dcf7c903ad.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_6_27e3b13f33b4.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_6_ac8a4ea4e1cd.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_7",
+        "quizId": "4513097",
+        "index": 7,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4513097_7_eaf7aba575c6.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_7_f8341ad45cc6.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_7_fa6fa1603bd2.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_7_57cf8ad8152f.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_7_08880b335763.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_8",
+        "quizId": "4513097",
+        "index": 8,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4513097_8_074e1d7c4d2b.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_8_e6e093e7eb10.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_8_c48aa190e1b5.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_8_a1076c3f8814.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_8_a21a6efbd295.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_9",
+        "quizId": "4513097",
+        "index": 9,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4513097_9_0947e045030e.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_9_ad2b9ad46e1b.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_9_eb0116ab7075.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_9_7c2b05b0770c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_9_ba973cb3c638.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_10",
+        "quizId": "4513097",
+        "index": 10,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4513097_10_68715c757de2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_10_09f7ec06a0fc.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_10_1829b670ab20.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_10_ffde40d0b1da.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_10_a31ca3108464.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_11",
+        "quizId": "4513097",
+        "index": 11,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4513097_11_a434c25395f1.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_11_ca3aa37ca5bb.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_11_3265f9bf71c3.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_11_d325f321e990.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_11_5d59bb9e89d4.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_12",
+        "quizId": "4513097",
+        "index": 12,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4513097_12_a9420315c958.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_12_faf21443807a.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_12_232dc3384d2b.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_12_5fdd11b5e91b.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_12_ff55bc0c5992.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_13",
+        "quizId": "4513097",
+        "index": 13,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4513097_13_bdfc429f3783.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_13_0b3816ab489d.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_13_f17e26db2bf9.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_13_ea96afdcb2a8.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_13_7bd50855504d.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_14",
+        "quizId": "4513097",
+        "index": 14,
+        "score": 5,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4513097_14_77d2b067234d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_14_d807bf56af70.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_14_ecdd2351010d.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_14_fa7ece7eb5ad.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_14_71d2c9172d62.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_15",
+        "quizId": "4513097",
+        "index": 15,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4513097_15_b068cb06eab2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_15_b205fa6f68bb.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_15_5d4688f9c6ec.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_15_424d75293296.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_15_86c401ead0e1.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_16",
+        "quizId": "4513097",
+        "index": 16,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4513097_16_a30e236ccec2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_16_15eb072b0d3d.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_16_08708059d1a8.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_16_3e2f1a8fb309.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_16_ac47dfb63278.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_17",
+        "quizId": "4513097",
+        "index": 17,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4513097_17_62b7a6f1986c.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_17_d8b335e07a50.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_17_482618583d97.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_17_c3734220d49a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_17_11a89e7d81bf.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_18",
+        "quizId": "4513097",
+        "index": 18,
+        "score": 5,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4513097_18_9f273446f92e.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_18_156a7b277e7c.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_18_920696ede542.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_18_76a43b5da24e.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_18_d116c7fea54c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_19",
+        "quizId": "4513097",
+        "index": 19,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4513097_19_cb21bd2448ea.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_19_3b5946a9d011.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_19_00ae0859208d.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_19_bb28613f0528.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_19_5fe8b2ac8e3c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4513097_20",
+        "quizId": "4513097",
+        "index": 20,
+        "score": 5,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4513097_20_3c580f3e8aa6.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4513097_20_2265c2f56b44.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4513097_20_c7c1f6ed9428.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4513097_20_ac54cfa7429a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4513097_20_a461bd9d11d6.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4517813",
+    "title": "第9章 免疫毒性小测",
+    "showAnswer": true,
+    "count": 15,
+    "questions": [
+      {
+        "id": "4517813_1",
+        "quizId": "4517813",
+        "index": 1,
+        "score": 8,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4517813_1_f8f728e4d74d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_1_1d4447c94882.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_1_a3680e9e6001.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_1_f17cf7b8d02a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_1_d52fe3227bc7.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_2",
+        "quizId": "4517813",
+        "index": 2,
+        "score": 8,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4517813_2_1908497df0e5.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_2_97fbd1f0c900.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_2_66d16006131f.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_2_eee83eff897a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_2_02a64e5354b9.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_3",
+        "quizId": "4517813",
+        "index": 3,
+        "score": 8,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517813_3_de835765bc0d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_3_ca284659c04f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_3_c268786a9fd4.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_3_af8db1dad4bb.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_3_0c6374f2363d.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_4",
+        "quizId": "4517813",
+        "index": 4,
+        "score": 5,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517813_4_2f4fbe548850.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_4_e3482d34f581.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_4_9834bcf5e0e5.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_4_0fbf695663fa.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_4_b9752c1f71b9.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_5",
+        "quizId": "4517813",
+        "index": 5,
+        "score": 8,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517813_5_a64187bc6b5d.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_5_0c8c207014ab.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_5_ace40b2e2598.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_5_5a5dbbf7fb73.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_5_381038463ab4.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_6",
+        "quizId": "4517813",
+        "index": 6,
+        "score": 10,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517813_6_5519b00f2bb4.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_6_3914abb79805.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_6_ba524f791ef5.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_6_426499e3cbb9.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_6_d77a9d75f161.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_7",
+        "quizId": "4517813",
+        "index": 7,
+        "score": 10,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4517813_7_213424e51037.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_7_8a5864c3408c.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_7_6d8f82943cd7.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_7_f870a22754b1.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_7_b2c3b6661772.png"
+            ]
+          },
+          {
+            "label": "E",
+            "images": [
+              "assets/q/4517813_7_479148e4c985.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_8",
+        "quizId": "4517813",
+        "index": 8,
+        "score": 6,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517813_8_227c7a2425cf.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_8_15e70bb24845.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_8_913441101b68.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_8_35833188fb7a.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_8_46e84a55f33a.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_9",
+        "quizId": "4517813",
+        "index": 9,
+        "score": 8,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517813_9_9c73b0761928.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_9_43d940c876ea.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_9_e861e6534ce4.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_9_4e7be0745f19.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_9_6f8d3b917de1.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_10",
+        "quizId": "4517813",
+        "index": 10,
+        "score": 6,
+        "type": "single",
+        "answer": "",
+        "stemImages": [
+          "assets/q/4517813_10_b1f7d525925f.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_10_dc72aebc635c.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_10_01b9699b9f27.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_10_a8c23ba8a227.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_10_36d7e7d1ec0c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_11",
+        "quizId": "4517813",
+        "index": 11,
+        "score": 6,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4517813_11_97c9f6f82382.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_11_ea26b63755aa.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_11_98f85541722c.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517813_11_15226c387f41.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517813_11_31186be5ba6a.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_12",
+        "quizId": "4517813",
+        "index": 12,
+        "score": 5,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517813_12_24877a5ad6d5.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_12_47c481e5f00b.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_12_4ddde75c882a.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_13",
+        "quizId": "4517813",
+        "index": 13,
+        "score": 5,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517813_13_b39e1c33e5d9.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_13_4f267d818dcb.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_13_0203d4fbeadb.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_14",
+        "quizId": "4517813",
+        "index": 14,
+        "score": 3,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517813_14_47e78470a629.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_14_e060aa9b0486.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_14_d5a8dc718a4c.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517813_15",
+        "quizId": "4517813",
+        "index": 15,
+        "score": 4,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517813_15_bee707d6976a.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517813_15_cd19a35e6bf7.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517813_15_913006e36dd6.png"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "4517853",
+    "title": "第10章 风险分析和食品安全性评价小测",
+    "showAnswer": true,
+    "count": 13,
+    "questions": [
+      {
+        "id": "4517853_1",
+        "quizId": "4517853",
+        "index": 1,
+        "score": 10,
+        "type": "single",
+        "answer": "D",
+        "stemImages": [
+          "assets/q/4517853_1_ee0583ad76f0.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_1_76bcc59bad24.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_1_d7d60d96a241.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_1_8e78d9196b00.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_1_01ef6753f499.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_2",
+        "quizId": "4517853",
+        "index": 2,
+        "score": 8,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517853_2_1bc1fa4d0bd7.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_2_47ea3a9ac070.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_2_47b528eba048.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_2_3e535934aa0b.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_2_d664881b9268.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_3",
+        "quizId": "4517853",
+        "index": 3,
+        "score": 8,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517853_3_ee1bc8973f78.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_3_3c77f95020e2.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_3_42abf6aeb32d.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_3_797fcbb2f14c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_3_5b92d30a755d.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_4",
+        "quizId": "4517853",
+        "index": 4,
+        "score": 8,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517853_4_5055d9fe4aca.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_4_3731a4ca2ae3.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_4_c1e9238460a1.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_4_b69c5c3fba14.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_4_f01b05766639.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_5",
+        "quizId": "4517853",
+        "index": 5,
+        "score": 8,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517853_5_ee914ffa68a4.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_5_a8c9abf4bd08.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_5_d9a778bfe575.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_5_52d5fb4e39d4.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_5_17d75ec462aa.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_6",
+        "quizId": "4517853",
+        "index": 6,
+        "score": 8,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517853_6_82587fd702cb.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_6_25692349b3e6.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_6_17d834dfb600.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_6_0dcd3cd475ff.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_6_43099f541aa4.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_7",
+        "quizId": "4517853",
+        "index": 7,
+        "score": 8,
+        "type": "single",
+        "answer": "C",
+        "stemImages": [
+          "assets/q/4517853_7_824fea407ba2.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_7_97f75463ae55.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_7_a65bf0d06bb0.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_7_2e5ac17d82b7.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_7_bf082d569a8f.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_8",
+        "quizId": "4517853",
+        "index": 8,
+        "score": 8,
+        "type": "single",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517853_8_aeef31ee9b19.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_8_f4524e1a0342.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_8_38f57514324a.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_8_ba4e3f1cf55c.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_8_c0884be9d8ad.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_9",
+        "quizId": "4517853",
+        "index": 9,
+        "score": 10,
+        "type": "single",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517853_9_484c4cbbec68.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_9_6ae7466e3cc8.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_9_69ed4298cd09.png"
+            ]
+          },
+          {
+            "label": "C",
+            "images": [
+              "assets/q/4517853_9_33e1b4e6296f.png"
+            ]
+          },
+          {
+            "label": "D",
+            "images": [
+              "assets/q/4517853_9_8e878f8ffbc6.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_10",
+        "quizId": "4517853",
+        "index": 10,
+        "score": 6,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517853_10_5178a45bb008.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_10_29f59dcd8181.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_10_f4900111e5d0.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_11",
+        "quizId": "4517853",
+        "index": 11,
+        "score": 6,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517853_11_a332664968fe.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_11_2d630f253f0f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_11_57c4dc7a48d1.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_12",
+        "quizId": "4517853",
+        "index": 12,
+        "score": 6,
+        "type": "tf",
+        "answer": "A",
+        "stemImages": [
+          "assets/q/4517853_12_b9a53ee6cde1.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_12_a43c4ac52d0f.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_12_81da829573e2.png"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "4517853_13",
+        "quizId": "4517853",
+        "index": 13,
+        "score": 6,
+        "type": "tf",
+        "answer": "B",
+        "stemImages": [
+          "assets/q/4517853_13_0981867d14c6.png"
+        ],
+        "options": [
+          {
+            "label": "A",
+            "images": [
+              "assets/q/4517853_13_2456b6d158d2.png"
+            ]
+          },
+          {
+            "label": "B",
+            "images": [
+              "assets/q/4517853_13_0a8f57d78eef.png"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,4322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Food Toxicology · 食品毒理学</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #F2F2F7;
+      --card: #FFFFFF;
+      --sep: rgba(60, 60, 67, 0.12);
+      --sep-strong: rgba(60, 60, 67, 0.2);
+      --fill: rgba(118, 118, 128, 0.12);
+      --label: #1C1C1E;
+      --label-2: rgba(60, 60, 67, 0.72);
+      --label-3: #8E8E93;
+      --blue: #007AFF;
+      --blue-tint: rgba(0, 122, 255, 0.08);
+      --green: #34C759;
+      --green-text: #1E8E3E;
+      --green-tint: rgba(52, 199, 89, 0.09);
+      --red: #FF3B30;
+      --red-tint: rgba(255, 59, 48, 0.08);
+      --orange: #FF9500;
+      --indigo: #5856D6;
+      --indigo-tint: rgba(88, 86, 214, 0.08);
+      --radius-group: 13px;
+      --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+      --ease-spring: cubic-bezier(0.22, 1.25, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--label);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+      font-size: 15px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: env(safe-area-inset-bottom);
+      transition: background-color 0.32s var(--ease-ios);
+    }
+
+    /* Vaul iOS 13+ background depth underlay */
+    body.vaul-open {
+      background: #000000;
+      overflow: hidden;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      user-select: none;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      transform-origin: center top;
+      will-change: transform, border-radius;
+      transition: transform 0.42s var(--ease-ios), border-radius 0.42s var(--ease-ios);
+    }
+
+    .app-shell.vaul-scaled {
+      transform: scale(0.95) translate3d(0, 8px, 0);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= iOS TRANSLUCENT NAV BAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(242, 242, 247, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 0.5px solid transparent;
+      padding: calc(8px + env(safe-area-inset-top)) 14px 8px;
+      min-height: calc(44px + env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.2s var(--ease-ios), background-color 0.2s var(--ease-ios);
+    }
+
+    .navbar.scrolled,
+    .navbar.quiz-nav {
+      border-bottom-color: var(--sep);
+    }
+
+    .navbar.quiz-nav {
+      background: rgba(255, 255, 255, 0.86);
+    }
+
+    .nav-side {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      min-width: 64px;
+      flex-shrink: 0;
+    }
+
+    .nav-side.right {
+      justify-content: flex-end;
+    }
+
+    .nav-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-align: center;
+    }
+
+    .nav-compact-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--label);
+      letter-spacing: -0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      transform: translate3d(0, 4px, 0);
+      transition: opacity 0.2s var(--ease-ios), transform 0.2s var(--ease-ios);
+    }
+
+    .navbar.scrolled .nav-compact-title,
+    .navbar.always-title .nav-compact-title {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .nav-counter {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--label);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.2px;
+    }
+
+    .nav-timer {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-tint);
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--blue);
+      height: 34px;
+      min-width: 34px;
+      padding: 0 7px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 400;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: opacity 0.14s ease, transform 0.14s var(--ease-ios);
+    }
+
+    .nav-btn:active {
+      opacity: 0.45;
+      transform: scale(0.95);
+    }
+
+    .nav-btn.back-btn {
+      padding-left: 2px;
+    }
+
+    .nav-btn.pill-active {
+      background: var(--blue-tint);
+      font-weight: 600;
+      padding: 0 10px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      height: 29px;
+    }
+
+    .nav-btn.pill-idle {
+      color: var(--label-2);
+      font-size: 13.5px;
+      padding: 0 8px;
+      height: 29px;
+    }
+
+    .nav-btn.star-btn {
+      color: var(--label-3);
+    }
+
+    .nav-btn.star-btn.starred {
+      color: var(--orange);
+    }
+
+    .star-pop svg {
+      animation: iosStarPop 0.38s var(--ease-spring);
+    }
+
+    /* ================= CONTAINERS & LARGE TITLE ================= */
+    .page-body {
+      padding: 4px 16px 36px;
+      flex: 1;
+    }
+
+    .page-body.quiz-body {
+      padding: 12px 16px 96px;
+    }
+
+    .large-title-wrap {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 4px 2px 14px;
+      gap: 10px;
+    }
+
+    .large-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+      line-height: 1.15;
+      color: var(--label);
+    }
+
+    .today-caption {
+      font-size: 13px;
+      color: var(--label-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .today-caption strong {
+      color: var(--label);
+      font-weight: 600;
+    }
+
+    /* ================= iOS INSET GROUPED CARD ================= */
+    .ios-group {
+      background: var(--card);
+      border-radius: var(--radius-group);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .ios-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 6px 6px 8px;
+    }
+
+    .ios-section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-3);
+      letter-spacing: 0.1px;
+    }
+
+    .ios-section-sub {
+      font-size: 12.5px;
+      color: var(--label-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ================= HOME PROGRESS RING CARD ================= */
+    .summary-card {
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .ring-box {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 78px;
+      height: 78px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: rgba(0, 122, 255, 0.12);
+      stroke-width: 7;
+    }
+
+    .ring-fg {
+      fill: none;
+      stroke: var(--blue);
+      stroke-width: 7;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.72s var(--ease-ios);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-pct {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--label);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
+    }
+
+    .ring-lbl {
+      font-size: 10.5px;
+      color: var(--label-3);
+      margin-top: 1px;
+    }
+
+    .summary-stats {
+      flex: 1;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 12px;
+    }
+
+    .sum-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sum-val {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--label);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
+    }
+
+    .sum-val .den {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--label-3);
+    }
+
+    .sum-key {
+      font-size: 12px;
+      color: var(--label-3);
+      margin-top: 1px;
+    }
+
+    /* ================= iOS INSET CELLS ================= */
+    .ios-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--card);
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+      min-height: 52px;
+    }
+
+    .ios-cell:active {
+      background: #E5E5EA;
+    }
+
+    .ios-cell + .ios-cell::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      top: 0;
+      height: 0.5px;
+      background: var(--sep);
+    }
+
+    .cell-leading {
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cell-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cell-title {
+      font-size: 15.5px;
+      font-weight: 500;
+      color: var(--label);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.3;
+    }
+
+    .cell-sub {
+      font-size: 12.5px;
+      color: var(--label-3);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cell-sub .err-txt { color: var(--red); }
+    .cell-sub .tent-txt { color: var(--indigo); }
+
+    .cell-trailing {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      color: var(--label-3);
+    }
+
+    .chevron {
+      color: rgba(60, 60, 67, 0.3);
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .mini-progress {
+      height: 3px;
+      background: rgba(118, 118, 128, 0.12);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 7px;
+      max-width: 180px;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      background: var(--blue);
+      border-radius: 99px;
+      transition: width 0.5s var(--ease-ios);
+    }
+
+    .mini-progress-fill.tent {
+      background: var(--indigo);
+    }
+
+    .row-link-btn {
+      border: none;
+      background: var(--indigo-tint);
+      color: var(--indigo);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 99px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .row-link-btn:active { opacity: 0.65; }
+
+    .dismiss-x {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: rgba(118, 118, 128, 0.12);
+      color: var(--label-3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .dismiss-x:active { background: rgba(118, 118, 128, 0.24); }
+
+    /* ================= QUICK ACTION TILES ================= */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quick-tile {
+      background: var(--card);
+      border-radius: var(--radius-group);
+      padding: 14px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-ios), background-color 0.14s ease;
+    }
+
+    .quick-tile:active {
+      transform: scale(0.96);
+      background: #EAEAEF;
+    }
+
+    .quick-tile-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .quick-tile-ico {
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+    }
+
+    .quick-tile-ico.red { color: var(--red); }
+    .quick-tile-ico.orange { color: var(--orange); }
+    .quick-tile-ico.green { color: var(--green-text); }
+    .quick-tile-ico.indigo { color: var(--indigo); }
+    .quick-tile-ico.neutral { color: var(--label); }
+
+    .quick-tile-count {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--label);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.3px;
+    }
+
+    .quick-tile-name {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--label);
+      line-height: 1.2;
+    }
+
+    .quick-tile-sub {
+      font-size: 11px;
+      color: var(--label-3);
+      margin-top: 2px;
+    }
+
+    /* ================= SHARED LAYOUT iOS SEGMENTED CONTROL ================= */
+    .ios-seg {
+      position: relative;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: var(--fill);
+      border-radius: 9px;
+      padding: 2px;
+      user-select: none;
+    }
+
+    .ios-seg-thumb {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 0;
+      background: #FFFFFF;
+      border-radius: 7px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+      pointer-events: none;
+      will-change: transform, width;
+      transition: transform 0.32s var(--ease-ios), width 0.32s var(--ease-ios);
+    }
+
+    .ios-seg-btn {
+      position: relative;
+      z-index: 1;
+      border: none;
+      background: transparent;
+      height: 30px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      white-space: nowrap;
+      transition: font-weight 0.15s ease;
+    }
+
+    .ios-seg-btn.active {
+      font-weight: 600;
+    }
+
+    /* ================= REAL iOS SWITCH ================= */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .ios-switch-track {
+      position: absolute;
+      inset: 0;
+      background: #E9E9EA;
+      border-radius: 99px;
+      transition: background-color 0.26s var(--ease-ios);
+    }
+
+    .ios-switch-track::before {
+      content: "";
+      position: absolute;
+      width: 27px;
+      height: 27px;
+      left: 2px;
+      top: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 1px 1px rgba(0, 0, 0, 0.16);
+      will-change: transform;
+      transition: transform 0.28s var(--ease-ios);
+    }
+
+    .ios-switch input:checked + .ios-switch-track {
+      background: var(--green);
+    }
+
+    .ios-switch input:checked + .ios-switch-track::before {
+      transform: translate3d(20px, 0, 0);
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    .quiz-progress-track {
+      height: 2px;
+      background: rgba(60, 60, 67, 0.08);
+      width: 100%;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--blue);
+      transition: width 0.28s var(--ease-ios);
+    }
+
+    .q-stage {
+      overflow: hidden;
+      border-radius: var(--radius-group);
+      margin-bottom: 12px;
+    }
+
+    /* Pure white card for transparent black-text PNGs */
+    .q-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-group);
+      padding: 14px 16px 16px;
+      touch-action: pan-y;
+      will-change: transform, opacity;
+    }
+
+    .q-card.enter-right {
+      animation: cardEnterRight 0.26s var(--ease-ios) both;
+    }
+
+    .q-card.enter-left {
+      animation: cardEnterLeft 0.26s var(--ease-ios) both;
+    }
+
+    .q-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 0.5px solid var(--sep);
+    }
+
+    .q-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .q-kind {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--blue);
+      background: var(--blue-tint);
+      padding: 2px 7px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .q-meta-src {
+      font-size: 12.5px;
+      color: var(--label-3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 220px;
+    }
+
+    .q-meta-stat {
+      font-size: 12px;
+      color: var(--label-3);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .q-meta-stat.err { color: var(--red); }
+    .q-meta-stat.ok { color: var(--green-text); }
+    .q-meta-stat.tent { color: var(--indigo); }
+
+    /* Pure White Stem Stage */
+    .stem-box {
+      position: relative;
+      background: #FFFFFF;
+      padding: 2px 0 14px;
+      cursor: zoom-in;
+    }
+
+    .stem-box img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      background: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .stem-box img:last-of-type { margin-bottom: 0; }
+
+    .stem-zoom-hint {
+      position: absolute;
+      right: 0;
+      bottom: 8px;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #AEAEB2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 10px 12px 12px;
+      border: 1px solid rgba(60, 60, 67, 0.14);
+      border-radius: 12px;
+      background: #FFFFFF;
+      cursor: pointer;
+      min-height: 56px;
+      user-select: none;
+      will-change: transform;
+      transition: transform 0.14s var(--ease-ios), background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .opt-item:active {
+      transform: scale(0.985);
+      background: #F9F9FB;
+    }
+
+    .opt-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.25px solid rgba(60, 60, 67, 0.24);
+      background: #FFFFFF;
+      color: var(--label-2);
+      font-size: 13.5px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background-color 0.18s var(--ease-ios), border-color 0.18s var(--ease-ios), color 0.18s ease;
+    }
+
+    .opt-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .opt-body img {
+      display: block;
+      max-width: 100%;
+      max-height: 165px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .opt-zoom {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: #C7C7CC;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+      transition: color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .opt-zoom:active {
+      background: var(--fill);
+      color: var(--label-2);
+    }
+
+    /* High-contrast light option states */
+    .opt-item.selected { border-color: var(--blue); background: var(--blue-tint); }
+    .opt-item.selected .opt-badge { background: var(--blue); border-color: var(--blue); color: #FFFFFF; }
+
+    .opt-item.correct { border-color: var(--green); background: var(--green-tint); }
+    .opt-item.correct .opt-badge { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+
+    .opt-item.wrong { border-color: var(--red); background: var(--red-tint); }
+    .opt-item.wrong .opt-badge { background: var(--red); border-color: var(--red); color: #FFFFFF; }
+
+    .opt-item.tentative { border-color: var(--indigo); background: var(--indigo-tint); }
+    .opt-item.tentative .opt-badge { background: var(--indigo); border-color: var(--indigo); color: #FFFFFF; }
+
+    .opt-item.anim-correct { animation: iosCorrectPop 0.34s var(--ease-spring); }
+    .opt-item.anim-wrong { animation: iosShake 0.38s ease-out; }
+
+    .check-path {
+      stroke-dasharray: 24;
+      stroke-dashoffset: 0;
+    }
+
+    .opt-item.anim-correct .check-path {
+      stroke-dashoffset: 24;
+      animation: drawCheck 0.32s var(--ease-ios) 0.04s forwards;
+    }
+
+    /* Compact Feedback Row */
+    .feedback-row {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      animation: fadeSlideUp 0.22s var(--ease-ios) both;
+    }
+
+    .feedback-row.ok { background: var(--green-tint); color: var(--green-text); }
+    .feedback-row.err { background: var(--red-tint); color: var(--red); }
+    .feedback-row.tent { background: var(--indigo-tint); color: var(--indigo); }
+    .feedback-row.neutral { background: #F2F2F7; color: var(--label-2); }
+
+    .fb-main { font-weight: 600; }
+    .fb-sub { font-size: 12px; font-weight: 400; opacity: 0.85; margin-left: 6px; }
+
+    .fb-action {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 2px 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .fb-action:active { opacity: 0.55; }
+
+    /* Personal Note Accordion */
+    .note-group {
+      background: var(--card);
+      border-radius: var(--radius-group);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .note-row-btn {
+      width: 100%;
+      border: none;
+      background: transparent;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--label);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .note-row-btn:active { background: #F2F2F7; }
+
+    .note-row-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .note-row-left svg { color: var(--blue); }
+    .note-row-right { font-size: 12.5px; color: var(--label-3); }
+
+    .note-panel {
+      padding: 0 16px 14px;
+      animation: fadeSlideUp 0.2s var(--ease-ios) both;
+    }
+
+    .note-display {
+      font-size: 14px;
+      color: var(--label);
+      background: #F9F9FB;
+      border-radius: 10px;
+      padding: 10px 12px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.55;
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 78px;
+      border: 1px solid var(--sep-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--label);
+      background: #FFFFFF;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .note-textarea:focus { border-color: var(--blue); }
+
+    .note-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .ios-btn-sm {
+      height: 31px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: none;
+      background: var(--fill);
+      color: var(--label);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.14s ease, transform 0.12s var(--ease-ios);
+    }
+
+    .ios-btn-sm:active { opacity: 0.65; transform: scale(0.96); }
+    .ios-btn-sm.primary { background: var(--blue); color: #FFFFFF; font-weight: 600; }
+    .ios-btn-sm.danger { background: var(--red-tint); color: var(--red); }
+
+    /* Desktop Keyboard Hint */
+    .kbd-hint {
+      display: none;
+      text-align: center;
+      font-size: 12px;
+      color: var(--label-3);
+      padding: 2px 0 6px;
+    }
+
+    @media (min-width: 768px) and (hover: hover) {
+      .kbd-hint { display: block; }
+    }
+
+    /* ================= iOS BOTTOM TOOLBAR ================= */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-top: 0.5px solid var(--sep);
+      padding: 9px 16px calc(9px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bar-btn {
+      flex: 1;
+      height: 44px;
+      border-radius: 12px;
+      border: none;
+      background: var(--fill);
+      color: var(--label);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.14s var(--ease-ios), opacity 0.14s ease;
+    }
+
+    .bar-btn:active:not(:disabled) { transform: scale(0.97); opacity: 0.72; }
+    .bar-btn.primary { background: var(--blue); color: #FFFFFF; }
+    .bar-btn.sheet-btn {
+      flex: 0.82;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--label-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+
+    /* ================= EXAM RESULT ================= */
+    .result-hero {
+      padding: 26px 20px 22px;
+      text-align: center;
+    }
+
+    .result-title { font-size: 13px; color: var(--label-3); }
+
+    .result-score {
+      font-size: 52px;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      color: var(--label);
+      line-height: 1.1;
+      margin: 6px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-score span {
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--label-3);
+      letter-spacing: 0;
+      margin-left: 2px;
+    }
+
+    .result-meta {
+      font-size: 13px;
+      color: var(--label-3);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-btns {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    /* ================= VAUL-STYLE iOS BOTTOM SHEET ================= */
+    .sheet-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.36);
+      z-index: 50;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 1;
+      transition: opacity 0.3s var(--ease-ios);
+    }
+
+    .sheet-mask.entering,
+    .sheet-mask.closing {
+      opacity: 0;
+    }
+
+    .sheet-panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 86vh;
+      background: var(--bg);
+      border-radius: 18px 18px 0 0;
+      padding: 0 16px calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      transition: transform 0.42s var(--ease-ios);
+    }
+
+    .sheet-mask.entering .sheet-panel,
+    .sheet-mask.closing .sheet-panel {
+      transform: translate3d(0, 100%, 0);
+    }
+
+    @media (min-width: 680px) {
+      .sheet-mask {
+        align-items: center;
+        padding: 20px;
+      }
+      .sheet-panel {
+        border-radius: 16px;
+        max-height: 82vh;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      }
+      .sheet-mask.entering .sheet-panel,
+      .sheet-mask.closing .sheet-panel {
+        transform: translate3d(0, 22px, 0) scale(0.96);
+      }
+    }
+
+    .sheet-drag-zone {
+      flex-shrink: 0;
+      touch-action: none;
+      cursor: grab;
+      padding-top: 8px;
+    }
+
+    .sheet-drag-zone:active { cursor: grabbing; }
+
+    .sheet-grabber {
+      width: 36px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(60, 60, 67, 0.28);
+      margin: 0 auto 8px;
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 12px;
+    }
+
+    .sheet-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      color: var(--label);
+    }
+
+    .sheet-done-btn {
+      border: none;
+      background: var(--fill);
+      color: var(--label-2);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .sheet-done-btn:active { opacity: 0.6; }
+
+    .sheet-scroll {
+      overflow-y: auto;
+      padding-bottom: 4px;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    /* Sheet Setting Rows */
+    .setting-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 16px;
+      background: var(--card);
+    }
+
+    .setting-cell + .setting-cell::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      top: 0;
+      height: 0.5px;
+      background: var(--sep);
+    }
+
+    .setting-name { font-size: 15px; color: var(--label); }
+    .setting-desc { font-size: 12px; color: var(--label-3); margin-top: 1px; }
+
+    .destructive-cell {
+      width: 100%;
+      border: none;
+      background: var(--card);
+      color: var(--red);
+      font-size: 15px;
+      font-weight: 500;
+      padding: 13px 16px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: var(--radius-group);
+    }
+
+    .destructive-cell:active { background: #EAEAEF; }
+
+    .cta-full {
+      width: 100%;
+      height: 46px;
+      border: none;
+      border-radius: 12px;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s var(--ease-ios), opacity 0.14s ease;
+    }
+
+    .cta-full:active:not(:disabled) { transform: scale(0.98); opacity: 0.82; }
+    .cta-full:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    /* Answer Sheet Grid */
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 9px;
+    }
+
+    @media (min-width: 500px) {
+      .sheet-grid { grid-template-columns: repeat(8, 1fr); }
+    }
+
+    .grid-num {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      border: 1px solid rgba(60, 60, 67, 0.14);
+      background: #FFFFFF;
+      color: var(--label-2);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-variant-numeric: tabular-nums;
+      transition: transform 0.12s var(--ease-ios);
+    }
+
+    .grid-num:active { transform: scale(0.93); }
+    .grid-num.curr { border-color: var(--blue); box-shadow: 0 0 0 2px rgba(0, 122, 255, 0.22); }
+    .grid-num.done-ok { background: var(--green-tint); border-color: var(--green); color: var(--green-text); }
+    .grid-num.done-err { background: var(--red-tint); border-color: var(--red); color: var(--red); }
+    .grid-num.done-pick { background: var(--blue-tint); border-color: var(--blue); color: var(--blue); }
+    .grid-num.done-tent { background: var(--indigo-tint); border-color: var(--indigo); color: var(--indigo); }
+
+    /* Stats List inside sheet */
+    .stat-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--card);
+    }
+
+    .stat-row + .stat-row::before {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      top: 0;
+      height: 0.5px;
+      background: var(--sep);
+    }
+
+    .stat-row-main { flex: 1; min-width: 0; cursor: pointer; }
+    .stat-row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--label);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-row-sub { font-size: 12px; color: var(--label-3); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .stat-row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .rate-pill { font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .rate-pill.high { color: var(--red); }
+    .rate-pill.mid { color: var(--orange); }
+    .rate-pill.low { color: var(--green-text); }
+
+    /* Mock Exam Checkboxes */
+    .check-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: var(--card);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-cell + .check-cell::before {
+      content: "";
+      position: absolute;
+      left: 44px;
+      right: 0;
+      top: 0;
+      height: 0.5px;
+      background: var(--sep);
+    }
+
+    .ios-check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(60, 60, 67, 0.28);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      transition: background-color 0.18s var(--ease-ios), border-color 0.18s var(--ease-ios);
+    }
+
+    .check-cell.checked .ios-check-circle {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+
+    /* Tentative Grid */
+    .tent-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 480px) {
+      .tent-grid { grid-template-columns: repeat(5, 1fr); }
+    }
+
+    .tent-cell {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s var(--ease-ios);
+    }
+
+    .tent-cell:active { transform: scale(0.95); }
+    .tent-cell.marked { background: #FFFFFF; border-color: rgba(88, 86, 214, 0.35); }
+    .tent-num { font-size: 11.5px; color: var(--label-3); }
+    .tent-ans { font-size: 16px; font-weight: 700; color: var(--indigo); margin-top: 2px; }
+    .tent-cell:not(.marked) .tent-ans { color: #C7C7CC; font-weight: 500; }
+
+    textarea.backup-box {
+      width: 100%;
+      height: 84px;
+      border: 1px solid var(--sep-strong);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      resize: none;
+      background: #F9F9FB;
+      color: var(--label);
+    }
+
+    /* ================= IMAGE LIGHTBOX (Pure White Canvas) ================= */
+    .lb-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.56);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom));
+      opacity: 1;
+      transition: opacity 0.22s var(--ease-ios);
+    }
+
+    .lb-mask.entering,
+    .lb-mask.closing { opacity: 0; }
+
+    .lb-panel {
+      width: 100%;
+      max-width: 740px;
+      max-height: 88vh;
+      background: #FFFFFF;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      will-change: transform, opacity;
+      transform: scale(1);
+      transition: transform 0.28s var(--ease-spring), opacity 0.2s ease;
+    }
+
+    .lb-mask.entering .lb-panel { transform: scale(0.9); opacity: 0; }
+    .lb-mask.closing .lb-panel {
+      transform: scale(0.93);
+      opacity: 0;
+      transition: transform 0.18s var(--ease-ios), opacity 0.16s ease;
+    }
+
+    .lb-head {
+      padding: 10px 14px;
+      border-bottom: 0.5px solid var(--sep);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+    }
+
+    .lb-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--label);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .lb-stage {
+      flex: 1;
+      overflow: auto;
+      background: #FFFFFF;
+      padding: 20px 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .lb-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+    }
+
+    .lb-wrap.zoomed { align-items: flex-start; }
+    .lb-stage img { display: block; height: auto; background: #FFFFFF; }
+
+    /* ================= SONNER-STYLE FLOATING CAPSULE TOAST ================= */
+    .sonner-toast {
+      position: fixed;
+      top: calc(14px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translate3d(-50%, -18px, 0) scale(0.92);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 0.5px solid rgba(60, 60, 67, 0.14);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.11), 0 1px 3px rgba(0, 0, 0, 0.06);
+      color: var(--label);
+      padding: 9px 15px 9px 12px;
+      border-radius: 99px;
+      font-size: 13.5px;
+      font-weight: 500;
+      z-index: 120;
+      pointer-events: none;
+      opacity: 0;
+      max-width: 88vw;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      will-change: transform, opacity;
+      transition: opacity 0.22s var(--ease-ios), transform 0.32s var(--ease-spring);
+    }
+
+    .sonner-toast.show {
+      opacity: 1;
+      transform: translate3d(-50%, 0, 0) scale(1);
+    }
+
+    .sonner-ico {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sonner-ico.ok { color: var(--green); }
+    .sonner-ico.err { color: var(--red); }
+    .sonner-ico.info { color: var(--blue); }
+    .sonner-ico.star { color: var(--orange); }
+
+    .sonner-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-tip {
+      text-align: center;
+      color: var(--label-3);
+      font-size: 14px;
+      padding: 36px 14px;
+    }
+
+    /* ================= KEYFRAMES ================= */
+    @keyframes iosCorrectPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes iosShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      16% { transform: translate3d(-7px, 0, 0); }
+      32% { transform: translate3d(7px, 0, 0); }
+      48% { transform: translate3d(-5px, 0, 0); }
+      64% { transform: translate3d(4px, 0, 0); }
+      80% { transform: translate3d(-2px, 0, 0); }
+    }
+
+    @keyframes iosStarPop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.34); }
+      72% { transform: scale(0.9); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes drawCheck {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes cardEnterRight {
+      from { opacity: 0; transform: translate3d(26px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes cardEnterLeft {
+      from { opacity: 0; transform: translate3d(-26px, 0, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    @media (max-width: 370px) {
+      .quick-grid { gap: 8px; }
+      .quick-tile { padding: 12px 9px 10px; }
+      .summary-card { gap: 14px; padding: 14px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="app" id="app">
+      <div class="empty-tip" style="padding-top: 90px;">正在加载题库...</div>
+    </div>
+  </div>
+  <div id="modal-root"></div>
+  <div id="lightbox-root"></div>
+  <div class="sonner-toast" id="toast" role="status" aria-live="polite">
+    <span class="sonner-ico info" id="toast-ico"></span>
+    <span class="sonner-text" id="toast-text"></span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'food_toxicology_quiz_v1';
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+    const KILL_STREAK_TARGET = 2;
+    const RING_R = 32;
+    const RING_C = 2 * Math.PI * RING_R;
+
+    let BANK = [];
+    let ALL_QUESTIONS = [];
+    let Q_MAP = {};
+
+    let state = loadState();
+    let view = 'home'; // 'home' | 'quiz' | 'examResult'
+    let session = null;
+    let modal = null; // null | 'sheet' | 'stats' | 'settings' | 'mockConfig' | 'tentativeSummary'
+    let chapterMode = 'seq'; // 'seq' | 'rand' | 'unseen' | 'recite'
+    let statsTab = 'active'; // 'active' | 'all' | 'mastered'
+    let showBackupArea = false;
+    let tentativeChapterId = null;
+    let lightbox = null; // null | { title, images, zoom }
+    let examTimer = null;
+    let autoNextTimer = null;
+    let sessionUidCounter = 0;
+
+    // Animation & motion state
+    let lastInteraction = null;
+    let interactionSeq = 0;
+    let pendingCardAnim = null;
+    let starPopPending = false;
+    let prevRingPct = 0;
+    let prevTickVals = {};
+    let sheetClosing = false;
+    let lbClosing = false;
+    let vaulSavedScrollY = 0;
+
+    let noteOpenMap = {};
+    let noteEditingQid = null;
+
+    let mockCfg = {
+      count: 20,
+      chapterIds: [],
+      timeMode: 'std',
+      preferWeak: false
+    };
+
+    const REDUCED_MOTION = typeof window !== 'undefined' && window.matchMedia
+      ? () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      : () => false;
+
+    // Minimalist SF Symbols style 1.6px SVG icons
+    const SF = {
+      chevLeft: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`,
+      chevRight: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+      close: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+      sliders: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2.1" fill="#fff"/><circle cx="15" cy="12" r="2.1" fill="#fff"/><circle cx="10" cy="17" r="2.1" fill="#fff"/></svg>`,
+      starOff: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg>`,
+      starOn: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg>`,
+      zoom: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20.5" y1="20.5" x2="16.2" y2="16.2"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`,
+      playFill: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" fill-opacity="0.12"/><polygon points="10 8.5 16.5 12 10 15.5"/></svg>`,
+      check: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path class="check-path" d="M5 13l4.5 4.5L19 7.5"/></svg>`,
+      checkSm: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 13 9.5 17.5 19 7.5"/></svg>`,
+      cross: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>`,
+      newDoc: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H7A2.5 2.5 0 0 0 4.5 5v14A2.5 2.5 0 0 0 7 21.5h10a2.5 2.5 0 0 0 2.5-2.5V8z"/><polyline points="14 2.5 14 8 19.5 8"/><line x1="12" y1="12" x2="12" y2="17"/><line x1="9.5" y1="14.5" x2="14.5" y2="14.5"/></svg>`,
+      wrongMark: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>`,
+      shuffle: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3.5 20.5 3.5 20.5 8"/><line x1="4" y1="20" x2="20.5" y2="3.5"/><polyline points="20.5 16 20.5 20.5 16 20.5"/><line x1="15" y1="15" x2="20.5" y2="20.5"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`,
+      timer: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><polyline points="12 9 12 13 15 15"/><line x1="9.5" y1="2.5" x2="14.5" y2="2.5"/></svg>`,
+      note: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h8.5"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4L16.5 3.5z"/></svg>`,
+      noteSm: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h8.5"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7.5 18.5 3.5 19.5l1-4L16.5 3.5z"/></svg>`,
+      grid: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1.5"/><rect x="14" y="14" width="6.5" height="6.5" rx="1.5"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1.5"/></svg>`,
+      toastOk: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M8.5 12.5l2.3 2.3 4.8-5.1" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      toastErr: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M9.5 9.5l5 5m0-5l-5 5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
+      toastInfo: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><line x1="12" y1="11" x2="12" y2="16.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.8" r="1.2" fill="#fff"/></svg>`,
+      toastStar: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2.5 15.09 8.76 22 9.77 17 14.64 18.18 21.52 12 18.27 5.82 21.52 7 14.64 2 9.77 8.91 8.76 12 2.5"/></svg>`
+    };
+
+    function defaultSettings() {
+      return {
+        autoNext: false,
+        reciteMode: false,
+        shuffleOptions: false,
+        autoKill: true
+      };
+    }
+
+    function normalizeState(raw) {
+      const base = {
+        v: 2,
+        stats: {},
+        settings: defaultSettings(),
+        notes: {},
+        tentative: {},
+        daily: {},
+        lastSession: null
+      };
+      if (!raw || typeof raw !== 'object') return base;
+      if (raw.stats && typeof raw.stats === 'object') {
+        for (const [qid, s] of Object.entries(raw.stats)) {
+          if (!s || typeof s !== 'object') continue;
+          const attempts = Number(s.attempts) || 0;
+          const wrong = Number(s.wrong) || 0;
+          const lastWrong = !!s.lastWrong;
+          const mastered = !!s.mastered;
+          const inWrongBook = (typeof s.inWrongBook === 'boolean')
+            ? s.inWrongBook
+            : (wrong > 0 && lastWrong && !mastered);
+          base.stats[qid] = {
+            attempts,
+            wrong,
+            lastWrong,
+            fav: !!s.fav,
+            correctStreak: Number(s.correctStreak) || 0,
+            inWrongBook,
+            mastered
+          };
+        }
+      }
+      if (raw.settings && typeof raw.settings === 'object') {
+        base.settings = Object.assign(defaultSettings(), raw.settings);
+      }
+      if (raw.notes && typeof raw.notes === 'object') {
+        for (const [qid, text] of Object.entries(raw.notes)) {
+          if (typeof text === 'string' && text.trim()) {
+            base.notes[qid] = text;
+          }
+        }
+      }
+      if (raw.tentative && typeof raw.tentative === 'object') {
+        for (const [qid, lbl] of Object.entries(raw.tentative)) {
+          if (typeof lbl === 'string' && lbl) {
+            base.tentative[qid] = lbl;
+          }
+        }
+      }
+      if (raw.daily && typeof raw.daily === 'object') {
+        base.daily = Object.assign({}, raw.daily);
+      }
+      if (raw.lastSession && typeof raw.lastSession === 'object' && Array.isArray(raw.lastSession.qIds) && raw.lastSession.qIds.length) {
+        base.lastSession = raw.lastSession;
+      }
+      return base;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return normalizeState(JSON.parse(raw));
+      } catch (e) {}
+      return normalizeState(null);
+    }
+
+    function saveState() {
+      try {
+        const keys = Object.keys(state.daily || {}).sort();
+        if (keys.length > 90) {
+          for (const k of keys.slice(0, keys.length - 90)) {
+            delete state.daily[k];
+          }
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getTodayStats() {
+      return state.daily[getTodayKey()] || { count: 0, correct: 0 };
+    }
+
+    function recordTodayProgress(isGraded, isCorrect) {
+      const key = getTodayKey();
+      const cur = state.daily[key] || { count: 0, correct: 0 };
+      cur.count += 1;
+      if (isGraded && isCorrect) cur.correct += 1;
+      state.daily[key] = cur;
+    }
+
+    function getStat(qid) {
+      return state.stats[qid] || {
+        attempts: 0,
+        wrong: 0,
+        lastWrong: false,
+        fav: false,
+        correctStreak: 0,
+        inWrongBook: false,
+        mastered: false
+      };
+    }
+
+    function ensureStat(qid) {
+      state.stats[qid] = Object.assign({}, getStat(qid));
+      return state.stats[qid];
+    }
+
+    function isActiveWrong(st) {
+      if (!st || st.wrong <= 0 || st.mastered) return false;
+      return !!st.inWrongBook;
+    }
+
+    function getErrorRate(st) {
+      if (!st || !st.attempts) return 0;
+      return Math.round((st.wrong / st.attempts) * 100);
+    }
+
+    function countActiveWrongs() {
+      let n = 0;
+      for (const q of ALL_QUESTIONS) {
+        if (q.answer && isActiveWrong(state.stats[q.id])) n++;
+      }
+      return n;
+    }
+
+    // ================= SONNER-STYLE FLOATING CAPSULE TOAST =================
+    function showToast(msg, type = 'info') {
+      const el = document.getElementById('toast');
+      const ico = document.getElementById('toast-ico');
+      const txt = document.getElementById('toast-text');
+      if (!el || !ico || !txt) return;
+      const iconMap = {
+        ok: SF.toastOk,
+        err: SF.toastErr,
+        star: SF.toastStar,
+        info: SF.toastInfo
+      };
+      ico.className = `sonner-ico ${type}`;
+      ico.innerHTML = iconMap[type] || SF.toastInfo;
+      txt.textContent = msg;
+      el.classList.remove('show');
+      void el.offsetWidth;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    // ================= NUMBER TICKER (MagicUI / Fluid Interfaces) =================
+    function runNumberTickers(root) {
+      const scope = root || document;
+      const nodes = scope.querySelectorAll('[data-tick]');
+      const reduced = REDUCED_MOTION();
+      nodes.forEach(el => {
+        const key = el.getAttribute('data-tick');
+        const target = Number(el.getAttribute('data-target'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        const forceZero = el.hasAttribute('data-from-zero');
+        if (!Number.isFinite(target)) return;
+        const from = forceZero ? 0 : (typeof prevTickVals[key] === 'number' ? prevTickVals[key] : 0);
+        prevTickVals[key] = target;
+        if (reduced || from === target) {
+          el.textContent = `${target}${suffix}`;
+          return;
+        }
+        const duration = Math.min(620, Math.max(320, Math.abs(target - from) * 16));
+        const startTime = performance.now();
+        function step(now) {
+          const p = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - p, 4); // easeOutQuart
+          const val = Math.round(from + (target - from) * eased);
+          el.textContent = `${val}${suffix}`;
+          if (p < 1) requestAnimationFrame(step);
+          else el.textContent = `${target}${suffix}`;
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    // ================= LIGHTWEIGHT CANVAS CONFETTI (~30 lines, auto-cleanup) =================
+    function launchConfetti() {
+      if (REDUCED_MOTION()) return;
+      const canvas = document.createElement('canvas');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = window.innerWidth, H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:130;';
+      document.body.appendChild(canvas);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(dpr, dpr);
+      const colors = ['#007AFF', '#34C759', '#FF9500', '#5856D6', '#FF2D55', '#5AC8FA'];
+      const particles = Array.from({ length: 52 }, () => {
+        const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.15;
+        const speed = 7 + Math.random() * 7;
+        return {
+          x: W * (0.3 + Math.random() * 0.4), y: H * 0.42,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2,
+          w: 6 + Math.random() * 4, h: 4 + Math.random() * 3,
+          rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.24,
+          color: colors[Math.floor(Math.random() * colors.length)], alpha: 1
+        };
+      });
+      const start = performance.now();
+      function frame(now) {
+        const elapsed = now - start;
+        ctx.clearRect(0, 0, W, H);
+        let alive = 0;
+        for (const p of particles) {
+          p.vy += 0.24; p.vx *= 0.985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+          if (elapsed > 900) p.alpha = Math.max(0, p.alpha - 0.025);
+          if (p.alpha > 0 && p.y < H + 20) {
+            alive++;
+            ctx.save(); ctx.globalAlpha = p.alpha;
+            ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+            ctx.fillStyle = p.color; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+            ctx.restore();
+          }
+        }
+        if (alive > 0 && elapsed < 2400) requestAnimationFrame(frame);
+        else canvas.remove();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(Math.max(0, sec) / 60);
+      const s = Math.max(0, sec) % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function formatRelativeTime(ts) {
+      if (!ts) return '';
+      const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (diffSec < 60) return '刚刚';
+      if (diffSec < 3600) return `${Math.floor(diffSec / 60)}分钟前`;
+      if (diffSec < 86400) return `${Math.floor(diffSec / 3600)}小时前`;
+      const d = new Date(ts);
+      return `${d.getMonth() + 1}月${d.getDate()}日`;
+    }
+
+    function encodeBackup(obj) {
+      const json = JSON.stringify(obj);
+      if (typeof TextEncoder !== 'undefined') {
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+      return btoa(unescape(encodeURIComponent(json)));
+    }
+
+    function decodeBackup(raw) {
+      const bin = atob(raw);
+      if (typeof TextDecoder !== 'undefined') {
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+      return JSON.parse(decodeURIComponent(escape(bin)));
+    }
+
+    // ================= SHARED LAYOUT SEGMENTED CONTROL (matchedGeometryEffect) =================
+    function segControlHtml({ id, items, activeIndex, onClickFn }) {
+      return `
+        <div class="ios-seg" id="${id}">
+          <div class="ios-seg-thumb"></div>
+          ${items.map((item, idx) => `
+            <button type="button" class="ios-seg-btn ${idx === activeIndex ? 'active' : ''}" onclick="${onClickFn}('${item.value}', ${idx})">${item.label}</button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function layoutSegmentThumb(seg, animate) {
+      if (!seg) return;
+      const thumb = seg.querySelector('.ios-seg-thumb');
+      const activeBtn = seg.querySelector('.ios-seg-btn.active') || seg.querySelector('.ios-seg-btn');
+      if (!thumb || !activeBtn) return;
+      if (!animate) thumb.style.transition = 'none';
+      thumb.style.width = `${activeBtn.offsetWidth}px`;
+      thumb.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      if (!animate) {
+        void thumb.offsetWidth;
+        thumb.style.transition = '';
+      }
+    }
+
+    function layoutAllSegments(scope, animate) {
+      const root = scope || document;
+      root.querySelectorAll('.ios-seg').forEach(seg => layoutSegmentThumb(seg, animate));
+    }
+
+    function slideSegmentThumb(segId, activeIndex) {
+      const seg = document.getElementById(segId);
+      if (!seg) return;
+      const btns = seg.querySelectorAll('.ios-seg-btn');
+      btns.forEach((b, i) => b.classList.toggle('active', i === activeIndex));
+      layoutSegmentThumb(seg, true);
+    }
+
+    function getDisplayOptions(q, idx) {
+      if (!session.optionOrders) session.optionOrders = {};
+      let order = session.optionOrders[idx];
+      const validLabels = new Set(q.options.map(o => o.label));
+      if (!Array.isArray(order) || order.length !== q.options.length || !order.every(l => validLabels.has(l))) {
+        const origOrder = q.options.map(o => o.label);
+        if (state.settings.shuffleOptions && q.options.length > 2) {
+          order = shuffle(origOrder);
+          if (order.every((l, i) => l === origOrder[i])) {
+            order = origOrder.slice(1).concat(origOrder[0]);
+          }
+        } else {
+          order = origOrder;
+        }
+        session.optionOrders[idx] = order;
+      }
+      const optMap = {};
+      for (const o of q.options) optMap[o.label] = o;
+      const isShuffled = order.some((l, i) => l !== q.options[i].label);
+      const list = order.map((origLabel, pos) => ({
+        displayLabel: LETTERS[pos] || origLabel,
+        origLabel,
+        images: optMap[origLabel].images || []
+      }));
+      return { list, isShuffled };
+    }
+
+    function findDisplayLabel(displayList, origLabel) {
+      const hit = displayList.find(item => item.origLabel === origLabel);
+      return hit ? hit.displayLabel : origLabel;
+    }
+
+    function persistCurrentSession() {
+      if (!session || session.isExamReview) return;
+      state.lastSession = {
+        title: session.title,
+        mode: session.mode,
+        recite: !!session.recite,
+        qIds: session.questions.map(q => q.id),
+        idx: session.idx,
+        answers: Object.assign({}, session.answers),
+        optionOrders: Object.assign({}, session.optionOrders),
+        timeLeft: session.timeLeft || 0,
+        timeLimitSec: session.timeLimitSec || 0,
+        updatedAt: Date.now()
+      };
+      saveState();
+    }
+
+    function preloadQuestionImages(idx) {
+      if (!session || idx < 0 || idx >= session.questions.length) return;
+      const q = session.questions[idx];
+      const srcs = [].concat(q.stemImages || []);
+      for (const o of q.options) {
+        for (const s of (o.images || [])) srcs.push(s);
+      }
+      for (const src of srcs) {
+        const img = new Image();
+        img.src = src;
+      }
+    }
+
+    function computeOverall() {
+      let answeredUnique = 0;
+      let unseenGraded = 0;
+      let totalAttempts = 0;
+      let totalWrong = 0;
+      let activeWrongBook = 0;
+      let masteredWrong = 0;
+      let favCount = 0;
+      let gradedTotal = 0;
+      let ungradedTotal = 0;
+      let tentativeCount = 0;
+      let noteCount = 0;
+
+      for (const q of ALL_QUESTIONS) {
+        const st = state.stats[q.id];
+        if (q.answer) {
+          gradedTotal++;
+          if (st && st.attempts > 0) answeredUnique++;
+          else unseenGraded++;
+        } else {
+          ungradedTotal++;
+          if (state.tentative[q.id]) tentativeCount++;
+        }
+        if (state.notes[q.id] && state.notes[q.id].trim()) noteCount++;
+        if (!st) continue;
+        totalAttempts += st.attempts;
+        totalWrong += st.wrong;
+        if (isActiveWrong(st)) activeWrongBook++;
+        if (st.wrong > 0 && st.mastered) masteredWrong++;
+        if (st.fav) favCount++;
+      }
+
+      const acc = totalAttempts > 0 ? Math.round(((totalAttempts - totalWrong) / totalAttempts) * 100) : 0;
+      const today = getTodayStats();
+      return {
+        total: ALL_QUESTIONS.length,
+        gradedTotal,
+        ungradedTotal,
+        answeredUnique,
+        unseenGraded,
+        totalAttempts,
+        totalWrong,
+        acc,
+        activeWrongBook,
+        masteredWrong,
+        favCount,
+        tentativeCount,
+        noteCount,
+        todayCount: today.count
+      };
+    }
+
+    function clearTimers() {
+      clearInterval(examTimer);
+      examTimer = null;
+      clearTimeout(autoNextTimer);
+      autoNextTimer = null;
+    }
+
+    // ================= VAUL BACKGROUND DEPTH LIFECYCLE =================
+    function engageVaulBackground() {
+      const shell = document.getElementById('app-shell');
+      if (!shell) return;
+      vaulSavedScrollY = window.scrollY || 0;
+      shell.style.transformOrigin = `center ${vaulSavedScrollY}px`;
+      document.body.classList.add('vaul-open');
+      requestAnimationFrame(() => {
+        shell.classList.add('vaul-scaled');
+      });
+    }
+
+    function releaseVaulBackground() {
+      const shell = document.getElementById('app-shell');
+      if (shell) {
+        shell.style.transition = '';
+        shell.style.transform = '';
+        shell.style.borderRadius = '';
+        shell.classList.remove('vaul-scaled');
+      }
+      setTimeout(() => {
+        if (!modal) {
+          document.body.classList.remove('vaul-open');
+          if (shell) shell.style.transformOrigin = '';
+        }
+      }, 320);
+    }
+
+    function resetVaulImmediate() {
+      const shell = document.getElementById('app-shell');
+      if (shell) {
+        shell.style.transition = '';
+        shell.style.transform = '';
+        shell.style.borderRadius = '';
+        shell.style.transformOrigin = '';
+        shell.classList.remove('vaul-scaled');
+      }
+      document.body.classList.remove('vaul-open');
+      modal = null;
+      sheetClosing = false;
+      document.getElementById('modal-root').innerHTML = '';
+    }
+
+    function startExamTimer() {
+      clearInterval(examTimer);
+      if (!session || session.mode !== 'exam' || !session.timeLimitSec || session.timeLeft <= 0) return;
+      examTimer = setInterval(() => {
+        if (!session || view !== 'quiz' || session.mode !== 'exam') {
+          clearInterval(examTimer);
+          return;
+        }
+        session.timeLeft--;
+        const tEl = document.getElementById('exam-timer');
+        if (tEl) tEl.textContent = formatTime(session.timeLeft);
+        if (session.timeLeft % 5 === 0) persistCurrentSession();
+        if (session.timeLeft <= 0) {
+          clearInterval(examTimer);
+          showToast('时间到，已自动交卷', 'info');
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function startSession({ title, questions, mode = 'practice', recite = false, timeLimitSec = 0, restored = null }) {
+      if (!questions || !questions.length) {
+        showToast('当前没有可刷的题目', 'info');
+        return;
+      }
+      clearTimers();
+      resetVaulImmediate();
+      noteOpenMap = {};
+      noteEditingQid = null;
+      lastInteraction = null;
+      pendingCardAnim = 'enter-right';
+      sessionUidCounter++;
+
+      session = {
+        uid: sessionUidCounter,
+        title,
+        mode,
+        recite: !!recite,
+        isExamReview: false,
+        questions,
+        idx: restored ? Math.min(Math.max(0, restored.idx || 0), questions.length - 1) : 0,
+        answers: restored ? Object.assign({}, restored.answers || {}) : {},
+        optionOrders: restored ? Object.assign({}, restored.optionOrders || {}) : {},
+        timeLeft: restored ? (restored.timeLeft || 0) : timeLimitSec,
+        timeLimitSec: restored ? (restored.timeLimitSec || 0) : timeLimitSec,
+        startedAt: Date.now()
+      };
+
+      view = 'quiz';
+      lightbox = null;
+      persistCurrentSession();
+      if (mode === 'exam' && session.timeLimitSec > 0) {
+        startExamTimer();
+      }
+      render();
+      preloadQuestionImages(session.idx + 1);
+      window.scrollTo(0, 0);
+    }
+
+    function resumeLastSession() {
+      const saved = state.lastSession;
+      if (!saved || !Array.isArray(saved.qIds) || !saved.qIds.length) return;
+      const qs = saved.qIds.map(id => Q_MAP[id]).filter(Boolean);
+      if (!qs.length) {
+        state.lastSession = null;
+        saveState();
+        render();
+        return;
+      }
+      startSession({
+        title: saved.title || '继续练习',
+        questions: qs,
+        mode: saved.mode || 'practice',
+        recite: !!saved.recite,
+        timeLimitSec: saved.timeLimitSec || 0,
+        restored: saved
+      });
+    }
+
+    function dismissLastSession(e) {
+      if (e) e.stopPropagation();
+      state.lastSession = null;
+      saveState();
+      render();
+    }
+
+    function chooseOption(origLabel) {
+      if (!session || session.isExamReview) return;
+      const q = session.questions[session.idx];
+      clearTimeout(autoNextTimer);
+
+      if (session.mode === 'exam') {
+        session.answers[session.idx] = origLabel;
+        lastInteraction = null;
+        persistCurrentSession();
+        renderMainView();
+        return;
+      }
+
+      if (!q.answer) {
+        const hadPrev = !!state.tentative[q.id];
+        session.answers[session.idx] = origLabel;
+        state.tentative[q.id] = origLabel;
+        if (!hadPrev) recordTodayProgress(false, false);
+        interactionSeq++;
+        lastInteraction = { qid: q.id, origLabel, kind: 'tentative', seq: interactionSeq };
+        persistCurrentSession();
+        renderMainView();
+        return;
+      }
+
+      if (session.answers[session.idx]) return;
+      session.answers[session.idx] = origLabel;
+
+      const prevActiveWrongs = countActiveWrongs();
+      const st = ensureStat(q.id);
+      const isCorrect = (origLabel === q.answer);
+      st.attempts += 1;
+      recordTodayProgress(true, isCorrect);
+
+      interactionSeq++;
+      lastInteraction = {
+        qid: q.id,
+        origLabel,
+        kind: isCorrect ? 'correct' : 'wrong',
+        seq: interactionSeq
+      };
+
+      let autoKilledNow = false;
+      if (!isCorrect) {
+        st.wrong += 1;
+        st.lastWrong = true;
+        st.correctStreak = 0;
+        st.inWrongBook = true;
+        st.mastered = false;
+      } else {
+        st.lastWrong = false;
+        st.correctStreak = (st.correctStreak || 0) + 1;
+        if (st.inWrongBook && state.settings.autoKill && st.correctStreak >= KILL_STREAK_TARGET) {
+          st.inWrongBook = false;
+          st.mastered = true;
+          autoKilledNow = true;
+        }
+      }
+
+      persistCurrentSession();
+      const nowActiveWrongs = countActiveWrongs();
+      if (autoKilledNow) {
+        if (prevActiveWrongs > 0 && nowActiveWrongs === 0) {
+          showToast('错题本已全部清空', 'ok');
+          launchConfetti();
+        } else {
+          showToast('连对 2 次，已移出错题本', 'ok');
+        }
+      }
+
+      renderMainView();
+
+      if (isCorrect && state.settings.autoNext && session.idx < session.questions.length - 1) {
+        const expectedUid = session.uid;
+        const expectedIdx = session.idx;
+        autoNextTimer = setTimeout(() => {
+          if (session && view === 'quiz' && session.uid === expectedUid && session.idx === expectedIdx && session.idx < session.questions.length - 1) {
+            goToQuestion(session.idx + 1, 'enter-right');
+          }
+        }, autoKilledNow ? 750 : 440);
+      }
+    }
+
+    function clearTentative(qid) {
+      delete state.tentative[qid];
+      if (session && session.questions[session.idx]?.id === qid) {
+        delete session.answers[session.idx];
+      }
+      lastInteraction = null;
+      persistCurrentSession();
+      showToast('已取消暂定', 'info');
+      renderMainView();
+    }
+
+    function toggleMastered(qid, e) {
+      if (e) e.stopPropagation();
+      const prevActiveWrongs = countActiveWrongs();
+      const st = ensureStat(qid);
+      if (st.mastered) {
+        st.mastered = false;
+        if (st.wrong > 0) {
+          st.inWrongBook = true;
+          st.correctStreak = 0;
+        }
+        showToast('已移回错题本', 'info');
+      } else {
+        st.mastered = true;
+        st.inWrongBook = false;
+        const nowActiveWrongs = countActiveWrongs();
+        if (prevActiveWrongs > 0 && nowActiveWrongs === 0) {
+          showToast('错题本已全部清空', 'ok');
+          launchConfetti();
+        } else {
+          showToast('已标为掌握', 'ok');
+        }
+      }
+      lastInteraction = null;
+      saveState();
+      if (modal === 'stats') {
+        renderStatsBodyOnly();
+      } else {
+        renderMainView();
+      }
+    }
+
+    function finishExam() {
+      clearTimers();
+      resetVaulImmediate();
+      if (!session) return;
+      let correct = 0;
+      let gradedCount = 0;
+      const elapsedSec = Math.max(1, Math.round((Date.now() - session.startedAt) / 1000));
+
+      session.questions.forEach((q, i) => {
+        const chosen = session.answers[i];
+        if (!q.answer) return;
+        gradedCount++;
+        const st = ensureStat(q.id);
+        st.attempts += 1;
+        const isCorrect = (chosen === q.answer);
+        recordTodayProgress(true, isCorrect);
+        if (isCorrect) {
+          correct++;
+          st.lastWrong = false;
+          st.correctStreak = (st.correctStreak || 0) + 1;
+          if (st.inWrongBook && state.settings.autoKill && st.correctStreak >= KILL_STREAK_TARGET) {
+            st.inWrongBook = false;
+            st.mastered = true;
+          }
+        } else {
+          st.wrong += 1;
+          st.lastWrong = true;
+          st.correctStreak = 0;
+          st.inWrongBook = true;
+          st.mastered = false;
+        }
+      });
+
+      state.lastSession = null;
+      lastInteraction = null;
+      saveState();
+      session.examScore = gradedCount ? Math.round((correct / gradedCount) * 100) : 0;
+      session.examCorrect = correct;
+      session.examGradedTotal = gradedCount;
+      session.examElapsed = elapsedSec;
+      view = 'examResult';
+      render();
+      window.scrollTo(0, 0);
+
+      if (session.examScore >= 80 && gradedCount > 0) {
+        setTimeout(() => launchConfetti(), 220);
+      }
+    }
+
+    function toggleFav(qid) {
+      const st = ensureStat(qid);
+      st.fav = !st.fav;
+      lastInteraction = null;
+      starPopPending = true;
+      saveState();
+      showToast(st.fav ? '已收藏' : '已取消收藏', st.fav ? 'star' : 'info');
+      renderMainView();
+    }
+
+    function toggleSetting(key, val) {
+      state.settings[key] = !!val;
+      if (key === 'shuffleOptions' && session && view === 'quiz' && !session.isExamReview) {
+        for (let i = 0; i < session.questions.length; i++) {
+          if (!session.answers[i] || session.recite) {
+            delete session.optionOrders[i];
+          }
+        }
+        persistCurrentSession();
+        lastInteraction = null;
+        renderMainView();
+      } else {
+        saveState();
+      }
+    }
+
+    function isNoteExpanded(qid, q) {
+      if (typeof noteOpenMap[qid] === 'boolean') return noteOpenMap[qid];
+      const hasNote = !!(state.notes[qid] && state.notes[qid].trim());
+      if (!hasNote) return false;
+      if (!session || !q) return true;
+      const chosen = session.answers[session.idx];
+      return session.isExamReview || (session.mode === 'practice' && (session.recite || !!chosen || (!q.answer && !!state.tentative[q.id])));
+    }
+
+    function toggleNoteBox(qid) {
+      const q = session ? session.questions[session.idx] : null;
+      const open = isNoteExpanded(qid, q);
+      noteOpenMap[qid] = !open;
+      if (!noteOpenMap[qid] && noteEditingQid === qid) {
+        noteEditingQid = null;
+      } else if (noteOpenMap[qid] && !(state.notes[qid] && state.notes[qid].trim())) {
+        noteEditingQid = qid;
+      }
+      lastInteraction = null;
+      renderMainView();
+      if (noteEditingQid === qid) {
+        setTimeout(() => {
+          const ta = document.getElementById('note-input');
+          if (ta) ta.focus();
+        }, 20);
+      }
+    }
+
+    function startEditNote(qid) {
+      noteOpenMap[qid] = true;
+      noteEditingQid = qid;
+      lastInteraction = null;
+      renderMainView();
+      setTimeout(() => {
+        const ta = document.getElementById('note-input');
+        if (ta) {
+          ta.focus();
+          ta.setSelectionRange(ta.value.length, ta.value.length);
+        }
+      }, 20);
+    }
+
+    function saveNote(qid) {
+      const ta = document.getElementById('note-input');
+      if (!ta) return;
+      const val = ta.value.trim();
+      if (val) {
+        state.notes[qid] = val;
+        noteOpenMap[qid] = true;
+      } else {
+        delete state.notes[qid];
+        noteOpenMap[qid] = false;
+      }
+      noteEditingQid = null;
+      lastInteraction = null;
+      saveState();
+      showToast(val ? '笔记已保存' : '笔记已清空', 'ok');
+      renderMainView();
+    }
+
+    function clearNote(qid) {
+      delete state.notes[qid];
+      noteEditingQid = null;
+      noteOpenMap[qid] = false;
+      lastInteraction = null;
+      saveState();
+      showToast('笔记已删除', 'info');
+      renderMainView();
+    }
+
+    function flushUnsavedNote() {
+      if (!noteEditingQid) return;
+      const ta = document.getElementById('note-input');
+      if (!ta) return;
+      const val = ta.value.trim();
+      const prev = (state.notes[noteEditingQid] || '').trim();
+      if (val !== prev) {
+        if (val) state.notes[noteEditingQid] = val;
+        else delete state.notes[noteEditingQid];
+        saveState();
+      }
+      noteEditingQid = null;
+    }
+
+    function goToQuestion(newIdx, animClass) {
+      if (!session || newIdx < 0 || newIdx >= session.questions.length) return;
+      flushUnsavedNote();
+      clearTimeout(autoNextTimer);
+      session.idx = newIdx;
+      lastInteraction = null;
+      pendingCardAnim = animClass || null;
+      persistCurrentSession();
+      renderMainView();
+      preloadQuestionImages(newIdx + (animClass === 'enter-left' ? -1 : 1));
+      window.scrollTo(0, 0);
+    }
+
+    // ================= LIGHTBOX WITH SMOOTH SPRING =================
+    function openLightbox(title, images, e) {
+      if (e) e.stopPropagation();
+      if (!images || !images.length) return;
+      lbClosing = false;
+      lightbox = { title, images, zoom: 1 };
+      renderLightbox(true);
+    }
+
+    function setLightboxZoom(val, idx) {
+      if (!lightbox) return;
+      lightbox.zoom = Number(val);
+      slideSegmentThumb('lb-zoom-seg', idx);
+      const wrap = document.getElementById('lb-img-wrap');
+      if (wrap) {
+        wrap.classList.toggle('zoomed', lightbox.zoom > 1);
+        const zoomPct = Math.round(lightbox.zoom * 100);
+        const imgs = wrap.querySelectorAll('img');
+        imgs.forEach(img => {
+          if (lightbox.zoom === 1) {
+            img.style.maxWidth = '100%';
+            img.style.width = 'auto';
+          } else {
+            img.style.maxWidth = 'none';
+            img.style.width = `${zoomPct}%`;
+          }
+        });
+      }
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target !== e.currentTarget) return;
+      if (!lightbox || lbClosing) return;
+      const mask = document.querySelector('#lightbox-root .lb-mask');
+      if (mask) {
+        lbClosing = true;
+        mask.classList.add('closing');
+        setTimeout(() => {
+          lbClosing = false;
+          lightbox = null;
+          document.getElementById('lightbox-root').innerHTML = '';
+        }, 190);
+      } else {
+        lightbox = null;
+        document.getElementById('lightbox-root').innerHTML = '';
+      }
+    }
+
+    // ================= VAUL BOTTOM SHEET OPEN / CLOSE =================
+    function openSheet(name) {
+      sheetClosing = false;
+      modal = name;
+      engageVaulBackground();
+      renderModal(true);
+    }
+
+    function closeModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      if (!modal || sheetClosing) return;
+      const mask = document.querySelector('#modal-root .sheet-mask');
+      const panel = mask ? mask.querySelector('.sheet-panel') : null;
+      releaseVaulBackground();
+      if (mask) {
+        sheetClosing = true;
+        if (panel) {
+          panel.style.transition = '';
+          panel.style.transform = '';
+        }
+        mask.style.transition = '';
+        mask.style.opacity = '';
+        mask.classList.add('closing');
+        setTimeout(() => {
+          sheetClosing = false;
+          modal = null;
+          document.getElementById('modal-root').innerHTML = '';
+        }, 280);
+      } else {
+        modal = null;
+        document.getElementById('modal-root').innerHTML = '';
+      }
+    }
+
+    // ================= BUILD CHAPTER ROWS HTML =================
+    function buildChapterListHtml() {
+      return BANK.map(ch => {
+        if (ch.showAnswer) {
+          let done = 0, attempts = 0, wrong = 0, wrongActive = 0;
+          for (const q of ch.questions) {
+            const st = state.stats[q.id];
+            if (st) {
+              if (st.attempts > 0) done++;
+              attempts += st.attempts;
+              wrong += st.wrong;
+              if (isActiveWrong(st)) wrongActive++;
+            }
+          }
+          const unseen = ch.count - done;
+          const pct = ch.count ? Math.round((done / ch.count) * 100) : 0;
+          const errRate = attempts ? Math.round((wrong / attempts) * 100) : 0;
+          const rightHint = chapterMode === 'unseen'
+            ? (unseen > 0 ? `<span style="font-size:12.5px;color:var(--blue);font-weight:500;">剩${unseen}题</span>` : `<span style="font-size:12px;">已刷完</span>`)
+            : '';
+
+          return `
+            <div class="ios-cell" onclick="startChapter('${ch.id}', chapterMode)">
+              <div class="cell-main">
+                <div class="cell-title">${escapeHtml(ch.title)}</div>
+                <div class="cell-sub">
+                  <span>${done}/${ch.count} 题</span>
+                  ${attempts > 0 ? `<span>错率 ${errRate}%</span>` : ''}
+                  ${wrongActive > 0 ? `<span class="err-txt">错题 ${wrongActive}</span>` : ''}
+                </div>
+                <div class="mini-progress"><div class="mini-progress-fill" style="width:${pct}%"></div></div>
+              </div>
+              <div class="cell-trailing">
+                ${rightHint}
+                <span class="chevron">${SF.chevRight}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          let marked = 0;
+          for (const q of ch.questions) {
+            if (state.tentative[q.id]) marked++;
+          }
+          const unmarked = ch.count - marked;
+          const pct = ch.count ? Math.round((marked / ch.count) * 100) : 0;
+          const rightHint = chapterMode === 'unseen' && unmarked > 0
+            ? `<span style="font-size:12px;color:var(--indigo);">未标${unmarked}</span>`
+            : '';
+
+          return `
+            <div class="ios-cell" onclick="startChapter('${ch.id}', chapterMode)">
+              <div class="cell-main">
+                <div class="cell-title">${escapeHtml(ch.title)}</div>
+                <div class="cell-sub">
+                  <span class="tent-txt">暂未出答案</span>
+                  <span>已标 ${marked}/${ch.count}</span>
+                </div>
+                <div class="mini-progress"><div class="mini-progress-fill tent" style="width:${pct}%"></div></div>
+              </div>
+              <div class="cell-trailing">
+                ${rightHint}
+                <button type="button" class="row-link-btn" onclick="openTentativeSummary('${ch.id}', event)">对答案</button>
+                <span class="chevron">${SF.chevRight}</span>
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+    }
+
+    // ================= RENDER HOME =================
+    function renderHome() {
+      const ov = computeOverall();
+      const coverPct = ov.gradedTotal ? Math.round((ov.answeredUnique / ov.gradedTotal) * 100) : 0;
+      const startOffset = RING_C * (1 - prevRingPct / 100);
+      const targetOffset = RING_C * (1 - coverPct / 100);
+
+      const saved = state.lastSession;
+      let resumeHtml = '';
+      if (saved && Array.isArray(saved.qIds) && saved.qIds.length) {
+        const answeredCnt = Object.keys(saved.answers || {}).length;
+        const idxDisplay = Math.min((saved.idx || 0) + 1, saved.qIds.length);
+        const modeTag = saved.mode === 'exam' ? '模拟考' : (saved.recite ? '背题' : '练习');
+        resumeHtml = `
+          <div class="ios-group">
+            <div class="ios-cell" onclick="resumeLastSession()">
+              <div class="cell-leading">${SF.playFill}</div>
+              <div class="cell-main">
+                <div class="cell-title">继续上次 · ${escapeHtml(saved.title || '练习')}</div>
+                <div class="cell-sub">
+                  <span>${modeTag}</span>
+                  <span>第 ${idxDisplay}/${saved.qIds.length} 题</span>
+                  <span>已答 ${answeredCnt} 题</span>
+                  <span>${formatRelativeTime(saved.updatedAt)}</span>
+                </div>
+              </div>
+              <div class="cell-trailing">
+                <button type="button" class="dismiss-x" title="关闭" onclick="dismissLastSession(event)">${SF.close}</button>
+                <span class="chevron">${SF.chevRight}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const modeIndex = ['seq', 'rand', 'unseen', 'recite'].indexOf(chapterMode);
+      const scrolled = window.scrollY > 28;
+
+      const html = `
+        <div class="navbar ${scrolled ? 'scrolled' : ''}" id="main-navbar">
+          <div class="nav-side"></div>
+          <div class="nav-center">
+            <span class="nav-compact-title">食品毒理学</span>
+          </div>
+          <div class="nav-side right">
+            <button type="button" class="nav-btn" onclick="openStatsSheet()">错题榜</button>
+            <button type="button" class="nav-btn" title="设置" onclick="openSettings()">${SF.sliders}</button>
+          </div>
+        </div>
+
+        <div class="page-body">
+          <div class="large-title-wrap">
+            <h1 class="large-title">食品毒理学</h1>
+            <span class="today-caption">今日 <strong data-tick="today" data-target="${ov.todayCount}">${ov.todayCount}</strong> 题</span>
+          </div>
+
+          <div class="ios-group summary-card">
+            <div class="ring-box">
+              <svg class="ring-svg" viewBox="0 0 78 78">
+                <circle class="ring-bg" cx="39" cy="39" r="${RING_R}" />
+                <circle class="ring-fg" id="home-ring-fg" cx="39" cy="39" r="${RING_R}"
+                  stroke-dasharray="${RING_C.toFixed(2)}"
+                  stroke-dashoffset="${startOffset.toFixed(2)}" />
+              </svg>
+              <div class="ring-center">
+                <span class="ring-pct" data-tick="coverPct" data-target="${coverPct}" data-suffix="%">${coverPct}%</span>
+                <span class="ring-lbl">覆盖</span>
+              </div>
+            </div>
+            <div class="summary-stats">
+              <div class="sum-item">
+                <span class="sum-val"><span data-tick="answered" data-target="${ov.answeredUnique}">${ov.answeredUnique}</span><span class="den">/${ov.gradedTotal}</span></span>
+                <span class="sum-key">已刷题数</span>
+              </div>
+              <div class="sum-item">
+                <span class="sum-val">${ov.totalAttempts ? `<span data-tick="acc" data-target="${ov.acc}" data-suffix="%">${ov.acc}%</span>` : '--'}</span>
+                <span class="sum-key">正确率</span>
+              </div>
+              <div class="sum-item">
+                <span class="sum-val" data-tick="wrongBook" data-target="${ov.activeWrongBook}">${ov.activeWrongBook}</span>
+                <span class="sum-key">错题本</span>
+              </div>
+              <div class="sum-item">
+                <span class="sum-val" data-tick="mastered" data-target="${ov.masteredWrong}">${ov.masteredWrong}</span>
+                <span class="sum-key">已斩错题</span>
+              </div>
+            </div>
+          </div>
+
+          ${resumeHtml}
+
+          <div class="quick-grid">
+            <div class="quick-tile" onclick="startUnseenOnly()">
+              <div class="quick-tile-top">
+                <span class="quick-tile-ico">${SF.newDoc}</span>
+                <span class="quick-tile-count">${ov.unseenGraded}</span>
+              </div>
+              <div class="quick-tile-name">未做新题</div>
+              <div class="quick-tile-sub">${ov.unseenGraded > 0 ? '专刷未做' : '已全覆盖'}</div>
+            </div>
+            <div class="quick-tile" onclick="startWrongFocus()">
+              <div class="quick-tile-top">
+                <span class="quick-tile-ico red">${SF.wrongMark}</span>
+                <span class="quick-tile-count">${ov.activeWrongBook}</span>
+              </div>
+              <div class="quick-tile-name">错题本</div>
+              <div class="quick-tile-sub">按错误率</div>
+            </div>
+            <div class="quick-tile" onclick="startAllRandom()">
+              <div class="quick-tile-top">
+                <span class="quick-tile-ico neutral">${SF.shuffle}</span>
+                <span class="quick-tile-count">${ov.gradedTotal}</span>
+              </div>
+              <div class="quick-tile-name">随机刷题</div>
+              <div class="quick-tile-sub">全库打乱</div>
+            </div>
+            <div class="quick-tile" onclick="openMockConfig()">
+              <div class="quick-tile-top">
+                <span class="quick-tile-ico green">${SF.timer}</span>
+                <span class="quick-tile-count" style="font-size:13px;color:var(--label-3);font-weight:500;">组卷</span>
+              </div>
+              <div class="quick-tile-name">模拟考</div>
+              <div class="quick-tile-sub">15/20/30题</div>
+            </div>
+            <div class="quick-tile" onclick="startFavs()">
+              <div class="quick-tile-top">
+                <span class="quick-tile-ico orange">${SF.starOff}</span>
+                <span class="quick-tile-count">${ov.favCount}</span>
+              </div>
+              <div class="quick-tile-name">收藏</div>
+              <div class="quick-tile-sub">重点题目</div>
+            </div>
+            <div class="quick-tile" onclick="startNotedQuestions()">
+              <div class="quick-tile-top">
+                <span class="quick-tile-ico indigo">${SF.note}</span>
+                <span class="quick-tile-count">${ov.noteCount}</span>
+              </div>
+              <div class="quick-tile-name">笔记</div>
+              <div class="quick-tile-sub">记忆口诀</div>
+            </div>
+          </div>
+
+          <div class="ios-section-head">
+            <span class="ios-section-title">章节练习</span>
+            <span class="ios-section-sub">${BANK.length} 套 · 共 ${ov.total} 题</span>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            ${segControlHtml({
+              id: 'chapter-mode-seg',
+              items: [
+                { value: 'seq', label: '顺序' },
+                { value: 'rand', label: '随机' },
+                { value: 'unseen', label: '未做' },
+                { value: 'recite', label: '背题' }
+              ],
+              activeIndex: modeIndex >= 0 ? modeIndex : 0,
+              onClickFn: 'setChapterMode'
+            })}
+          </div>
+
+          <div class="ios-group" id="chapter-list-group">${buildChapterListHtml()}</div>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        const ring = document.getElementById('home-ring-fg');
+        if (ring) {
+          ring.style.strokeDashoffset = targetOffset.toFixed(2);
+          prevRingPct = coverPct;
+        }
+        layoutAllSegments(document.getElementById('app'), false);
+        runNumberTickers(document.getElementById('app'));
+      });
+
+      return html;
+    }
+
+    // ================= RENDER QUIZ =================
+    function renderQuiz() {
+      const q = session.questions[session.idx];
+      const st = getStat(q.id);
+      const errRate = getErrorRate(st);
+      const chosenOrig = session.answers[session.idx] || (!q.answer ? state.tentative[q.id] : undefined);
+      const { list: displayOpts, isShuffled } = getDisplayOptions(q, session.idx);
+      const showAns = session.isExamReview || (session.mode === 'practice' && (session.recite || (!!q.answer && !!chosenOrig)));
+      const pct = Math.round(((session.idx + 1) / session.questions.length) * 100);
+      const noteText = (state.notes[q.id] || '').trim();
+      const noteExpanded = isNoteExpanded(q.id, q);
+      const isEditingNote = noteEditingQid === q.id;
+
+      let statHtml = '';
+      if (!q.answer) {
+        statHtml = state.tentative[q.id]
+          ? `<span class="q-meta-stat tent">暂定 原${state.tentative[q.id]}</span>`
+          : `<span class="q-meta-stat">暂未出答案</span>`;
+      } else if (st.attempts > 0) {
+        if (st.wrong > 0 && st.mastered) {
+          statHtml = `<span class="q-meta-stat ok">已斩 · 错${st.wrong}/${st.attempts}</span>`;
+        } else if (isActiveWrong(st)) {
+          statHtml = `<span class="q-meta-stat err">做${st.attempts}错${st.wrong} · ${errRate}%</span>`;
+        } else {
+          statHtml = `<span class="q-meta-stat">做${st.attempts}错${st.wrong} · ${errRate}%</span>`;
+        }
+      } else {
+        statHtml = `<span class="q-meta-stat">新题</span>`;
+      }
+
+      const formatAns = (origLbl) => {
+        const disp = findDisplayLabel(displayOpts, origLbl);
+        return isShuffled ? `${disp}（原 ${origLbl}）` : origLbl;
+      };
+
+      const isFresh = lastInteraction && lastInteraction.qid === q.id;
+
+      const optsHtml = displayOpts.map((o, pos) => {
+        let cls = 'opt-item';
+        let badgeContent = o.displayLabel;
+
+        if (session.mode === 'exam' && !session.isExamReview) {
+          if (chosenOrig === o.origLabel) cls += ' selected';
+        } else if (!q.answer) {
+          if (chosenOrig === o.origLabel) {
+            cls += ' tentative';
+            if (isFresh && lastInteraction.origLabel === o.origLabel) cls += ' anim-correct';
+          }
+        } else if (showAns) {
+          if (o.origLabel === q.answer) {
+            cls += ' correct';
+            badgeContent = SF.check;
+            if (isFresh && lastInteraction.kind === 'correct' && lastInteraction.origLabel === o.origLabel) {
+              cls += ' anim-correct';
+            }
+          } else if (chosenOrig === o.origLabel) {
+            cls += ' wrong';
+            badgeContent = SF.cross;
+            if (isFresh && lastInteraction.kind === 'wrong' && lastInteraction.origLabel === o.origLabel) {
+              cls += ' anim-wrong';
+            }
+          }
+        }
+
+        const canTapImgZoom = (session.mode === 'practice' && q.answer && (showAns || session.recite)) || session.isExamReview;
+
+        return `
+          <div class="${cls}" onclick="chooseOption('${o.origLabel}')">
+            <div class="opt-badge">${badgeContent}</div>
+            <div class="opt-body" ${canTapImgZoom ? `onclick="openOptLightbox(${pos}, event)" style="cursor:zoom-in;"` : ''}>
+              ${o.images.map(src => `<img src="${src}" alt="选项${o.displayLabel}" loading="eager" />`).join('')}
+            </div>
+            <button type="button" class="opt-zoom" title="放大查看" onclick="openOptLightbox(${pos}, event)">${SF.zoom}</button>
+          </div>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (!q.answer) {
+        if (chosenOrig) {
+          feedbackHtml = `
+            <div class="feedback-row tent">
+              <div><span class="fb-main">暂定答案 ${formatAns(chosenOrig)}</span><span class="fb-sub">点其他选项可修改</span></div>
+              <button type="button" class="fb-action" onclick="clearTentative('${q.id}')">取消</button>
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="feedback-row neutral">
+              <span style="font-size:12.5px;">本章暂未公布答案，点击选项可先记录暂定答案</span>
+            </div>
+          `;
+        }
+      } else if (showAns) {
+        const killAction = (st.wrong > 0 || isActiveWrong(st))
+          ? `<button type="button" class="fb-action" onclick="toggleMastered('${q.id}', event)">${st.mastered ? '移回错题' : '标为已掌握'}</button>`
+          : '';
+
+        if (session.isExamReview && !chosenOrig) {
+          feedbackHtml = `
+            <div class="feedback-row err">
+              <div><span class="fb-main">未作答 · 答案 ${formatAns(q.answer)}</span></div>
+              ${killAction}
+            </div>
+          `;
+        } else if (session.recite && !chosenOrig) {
+          feedbackHtml = `
+            <div class="feedback-row ok">
+              <div><span class="fb-main">答案 ${formatAns(q.answer)}</span></div>
+              ${killAction}
+            </div>
+          `;
+        } else if (chosenOrig === q.answer) {
+          const streakSub = (isActiveWrong(st) && state.settings.autoKill)
+            ? `<span class="fb-sub">连对 ${st.correctStreak}/${KILL_STREAK_TARGET} 自动斩题</span>`
+            : '';
+          feedbackHtml = `
+            <div class="feedback-row ok">
+              <div><span class="fb-main">回答正确 · 答案 ${formatAns(q.answer)}</span>${streakSub}</div>
+              ${killAction}
+            </div>
+          `;
+        } else {
+          feedbackHtml = `
+            <div class="feedback-row err">
+              <div><span class="fb-main">回答错误 · 答案 ${formatAns(q.answer)}</span><span class="fb-sub">你选 ${formatAns(chosenOrig)}</span></div>
+              ${killAction}
+            </div>
+          `;
+        }
+      }
+
+      let notePanelHtml = '';
+      if (noteExpanded) {
+        if (isEditingNote || !noteText) {
+          notePanelHtml = `
+            <div class="note-panel">
+              <textarea id="note-input" class="note-textarea" placeholder="记录记忆口诀或考点...">${escapeHtml(state.notes[q.id] || '')}</textarea>
+              <div class="note-foot">
+                ${noteText ? `<button type="button" class="ios-btn-sm danger" onclick="clearNote('${q.id}')">删除</button>` : ''}
+                <button type="button" class="ios-btn-sm" onclick="cancelEditNote('${q.id}')">取消</button>
+                <button type="button" class="ios-btn-sm primary" onclick="saveNote('${q.id}')">保存</button>
+              </div>
+            </div>
+          `;
+        } else {
+          notePanelHtml = `
+            <div class="note-panel">
+              <div class="note-display">${escapeHtml(noteText)}</div>
+              <div class="note-foot">
+                <button type="button" class="ios-btn-sm danger" onclick="clearNote('${q.id}')">删除</button>
+                <button type="button" class="ios-btn-sm" onclick="startEditNote('${q.id}')">编辑</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      const noteRight = noteText
+        ? (noteExpanded ? '收起' : (showAns ? '展开' : '答题后展开'))
+        : (noteExpanded ? '收起' : '添加');
+
+      const answeredCount = session.questions.filter((item, i) => session.answers[i] || (!item.answer && state.tentative[item.id])).length;
+      const cardAnimCls = pendingCardAnim || '';
+      const starPopCls = starPopPending ? 'star-pop' : '';
+      pendingCardAnim = null;
+      starPopPending = false;
+
+      return `
+        <div class="navbar quiz-nav">
+          <div class="nav-side">
+            ${session.isExamReview
+              ? `<button type="button" class="nav-btn back-btn" onclick="backToExamResult()">${SF.chevLeft}<span>成绩单</span></button>`
+              : `<button type="button" class="nav-btn back-btn" onclick="goHome()">${SF.chevLeft}<span>首页</span></button>`}
+          </div>
+          <div class="nav-center">
+            <span class="nav-counter">${session.idx + 1} / ${session.questions.length}</span>
+            ${session.mode === 'exam' && !session.isExamReview && session.timeLimitSec > 0
+              ? `<span class="nav-timer" id="exam-timer">${formatTime(session.timeLeft)}</span>`
+              : ''}
+          </div>
+          <div class="nav-side right">
+            ${session.mode === 'practice' && !session.isExamReview
+              ? `<button type="button" class="nav-btn ${session.recite ? 'pill-active' : 'pill-idle'}" onclick="toggleRecite()">背题</button>`
+              : ''}
+            <button type="button" class="nav-btn star-btn ${st.fav ? 'starred' : ''} ${starPopCls}" title="${st.fav ? '取消收藏' : '收藏'}" onclick="toggleFav('${q.id}')">${st.fav ? SF.starOn : SF.starOff}</button>
+            <button type="button" class="nav-btn" title="设置" onclick="openSettings()">${SF.sliders}</button>
+          </div>
+        </div>
+        <div class="quiz-progress-track"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+
+        <div class="page-body quiz-body">
+          <div class="q-stage">
+            <div class="q-card ${cardAnimCls}" id="swipe-q-card">
+              <div class="q-card-head">
+                <div class="q-head-left">
+                  <span class="q-kind">${q.type === 'tf' ? '判断' : '单选'}</span>
+                  <span class="q-meta-src">${escapeHtml(q.chapterTitle)} · 第${q.index}题${isShuffled ? ' · 乱序' : ''}</span>
+                </div>
+                ${statHtml}
+              </div>
+
+              <div class="stem-box" onclick="openStemLightbox(event)" title="轻触放大">
+                ${(q.stemImages || []).map(src => `<img src="${src}" alt="题干" loading="eager" />`).join('')}
+                <span class="stem-zoom-hint">${SF.zoom}</span>
+              </div>
+
+              <div class="options-list">${optsHtml}</div>
+              ${feedbackHtml}
+            </div>
+          </div>
+
+          <div class="note-group">
+            <button type="button" class="note-row-btn" onclick="toggleNoteBox('${q.id}')">
+              <span class="note-row-left">${SF.noteSm}<span>${noteText ? '我的笔记' : '记笔记 / 口诀'}</span></span>
+              <span class="note-row-right">${noteRight}</span>
+            </button>
+            ${notePanelHtml}
+          </div>
+
+          <div class="kbd-hint">A-${LETTERS[displayOpts.length - 1] || 'D'} / 1-${displayOpts.length} 选答 · ← → 切题 · Enter 下一题</div>
+        </div>
+
+        <div class="bottom-bar">
+          <div class="bottom-inner">
+            <button type="button" class="bar-btn" onclick="prevQ()" ${session.idx === 0 ? 'disabled' : ''}>上一题</button>
+            <button type="button" class="bar-btn sheet-btn" onclick="openSheet('sheet')">${SF.grid}<span>${answeredCount}/${session.questions.length}</span></button>
+            ${session.idx === session.questions.length - 1
+              ? (session.mode === 'exam' && !session.isExamReview
+                  ? `<button type="button" class="bar-btn primary" onclick="finishExam()">交卷</button>`
+                  : `<button type="button" class="bar-btn primary" onclick="goHome()">完成</button>`)
+              : `<button type="button" class="bar-btn primary" onclick="nextQ()">下一题</button>`}
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= RENDER EXAM RESULT =================
+    function renderExamResult() {
+      const wrongQs = session.questions.filter((q, i) => q.answer && session.answers[i] !== q.answer);
+      const total = session.examGradedTotal || session.questions.length;
+      const score = session.examScore || 0;
+
+      requestAnimationFrame(() => {
+        runNumberTickers(document.getElementById('app'));
+      });
+
+      return `
+        <div class="navbar quiz-nav always-title">
+          <div class="nav-side">
+            <button type="button" class="nav-btn back-btn" onclick="goHome()">${SF.chevLeft}<span>首页</span></button>
+          </div>
+          <div class="nav-center"><span class="nav-compact-title">成绩单</span></div>
+          <div class="nav-side right"></div>
+        </div>
+
+        <div class="page-body" style="padding-top:14px;">
+          <div class="ios-group result-hero">
+            <div class="result-title">${escapeHtml(session.title)}</div>
+            <div class="result-score"><span style="font-size:inherit;font-weight:inherit;color:inherit;margin:0;" data-tick="examScore" data-target="${score}" data-from-zero="1">0</span><span>分</span></div>
+            <div class="result-meta">答对 ${session.examCorrect}/${total} 题 · 用时 ${formatTime(session.examElapsed || 0)}</div>
+          </div>
+
+          <div class="result-btns">
+            ${wrongQs.length ? `<button type="button" class="bar-btn primary" onclick="reviewExamWrongs()">重做 ${wrongQs.length} 道错题</button>` : ''}
+            <button type="button" class="bar-btn" onclick="openMockConfig()">再考一次</button>
+            <button type="button" class="bar-btn" onclick="goHome()">回首页</button>
+          </div>
+
+          <div class="ios-section-head">
+            <span class="ios-section-title">答题明细</span>
+            <span class="ios-section-sub">点击题号看原题</span>
+          </div>
+          <div class="ios-group" style="padding:14px;">
+            <div class="sheet-grid">
+              ${session.questions.map((q, i) => {
+                const ok = session.answers[i] === q.answer;
+                return `<div class="grid-num ${ok ? 'done-ok' : 'done-err'}" onclick="reviewExamIndex(${i})">${i + 1}</div>`;
+              }).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ================= STATS BODY BUILDER =================
+    function buildStatsListHtml() {
+      const activeList = ALL_QUESTIONS
+        .map(q => ({ q, st: getStat(q.id) }))
+        .filter(x => x.q.answer && isActiveWrong(x.st))
+        .sort((a, b) => {
+          const ra = a.st.wrong / a.st.attempts, rb = b.st.wrong / b.st.attempts;
+          if (rb !== ra) return rb - ra;
+          return b.st.wrong - a.st.wrong;
+        });
+
+      const allAttempted = ALL_QUESTIONS
+        .map(q => ({ q, st: getStat(q.id) }))
+        .filter(x => x.st.attempts > 0)
+        .sort((a, b) => {
+          const ra = a.st.wrong / a.st.attempts, rb = b.st.wrong / b.st.attempts;
+          if (rb !== ra) return rb - ra;
+          return b.st.wrong - a.st.wrong;
+        });
+
+      const masteredList = ALL_QUESTIONS
+        .map(q => ({ q, st: getStat(q.id) }))
+        .filter(x => x.q.answer && x.st.wrong > 0 && x.st.mastered)
+        .sort((a, b) => b.st.wrong - a.st.wrong);
+
+      const seg = document.getElementById('stats-seg');
+      if (seg) {
+        const btns = seg.querySelectorAll('.ios-seg-btn');
+        if (btns[0]) btns[0].textContent = `错题本 (${activeList.length})`;
+        if (btns[1]) btns[1].textContent = `错误率 (${allAttempted.length})`;
+        if (btns[2]) btns[2].textContent = `已斩 (${masteredList.length})`;
+        layoutSegmentThumb(seg, false);
+      }
+
+      const curList = statsTab === 'active' ? activeList : (statsTab === 'mastered' ? masteredList : allAttempted.slice(0, 60));
+
+      const topCta = statsTab === 'active' && activeList.length
+        ? `<button type="button" class="cta-full" style="margin-bottom:12px;" onclick="startWrongFocus()">按错误率专攻这 ${activeList.length} 题</button>`
+        : '';
+
+      if (!curList.length) {
+        const emptyMsg = statsTab === 'active' ? '当前没有错题' : (statsTab === 'mastered' ? '还没有已斩错题' : '还没有做题记录');
+        return `<div class="ios-group"><div class="empty-tip">${emptyMsg}</div></div>`;
+      }
+
+      const rows = curList.map(({ q, st }) => {
+        const rate = getErrorRate(st);
+        const cls = rate >= 50 ? 'high' : (rate > 0 ? 'mid' : 'low');
+        const hasNote = !!(state.notes[q.id] && state.notes[q.id].trim());
+        return `
+          <div class="stat-row">
+            <div class="stat-row-main" onclick="practiceSingle('${q.id}')">
+              <div class="stat-row-title">${escapeHtml(q.chapterTitle)} · 第${q.index}题${hasNote ? '（有笔记）' : ''}</div>
+              <div class="stat-row-sub">做${st.attempts}次 · 错${st.wrong}次${isActiveWrong(st) ? ` · 连对${st.correctStreak}/${KILL_STREAK_TARGET}` : ''}${st.wrong > 0 && st.mastered ? ' · 已斩' : ''}</div>
+            </div>
+            <div class="stat-row-right">
+              <span class="rate-pill ${cls}">${rate}%</span>
+              ${st.wrong > 0 ? `<button type="button" class="ios-btn-sm" onclick="toggleMastered('${q.id}', event)">${st.mastered ? '复原' : '斩题'}</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `${topCta}<div class="ios-group" style="margin-bottom:4px;">${rows}</div>`;
+    }
+
+    function renderStatsBodyOnly() {
+      const box = document.getElementById('stats-list-body');
+      if (box) box.innerHTML = buildStatsListHtml();
+    }
+
+    function buildBackupPanelHtml() {
+      if (!showBackupArea) return '';
+      return `
+        <div class="ios-group" style="padding:14px 16px;animation:fadeSlideUp 0.2s var(--ease-ios) both;">
+          <div style="font-size:13px;font-weight:600;color:var(--label-2);margin-bottom:6px;">导出存档码</div>
+          <textarea class="backup-box" id="backup-out" readonly>${encodeBackup(state)}</textarea>
+          <button type="button" class="cta-full" style="height:40px;font-size:14.5px;margin:10px 0 16px;" onclick="copyBackup()">复制存档码</button>
+          <div style="font-size:13px;font-weight:600;color:var(--label-2);margin-bottom:6px;">恢复存档码</div>
+          <textarea class="backup-box" id="backup-in" placeholder="粘贴存档码..."></textarea>
+          <button type="button" class="bar-btn" style="width:100%;height:40px;font-size:14.5px;margin-top:10px;" onclick="importBackup()">恢复进度与笔记</button>
+        </div>
+      `;
+    }
+
+    function updateMockDynamicUI() {
+      const selectedSet = new Set(mockCfg.chapterIds);
+      const pool = ALL_QUESTIONS.filter(q => q.answer && selectedSet.has(q.quizId));
+      const actualCount = mockCfg.count === 0 ? pool.length : Math.min(mockCfg.count, pool.length);
+      const mins = mockCfg.timeMode === 'std'
+        ? Math.max(1, Math.ceil(actualCount * 0.5))
+        : (mockCfg.timeMode === 'relaxed' ? Math.max(1, Math.ceil(actualCount * 0.75)) : 0);
+
+      const poolEl = document.getElementById('mock-pool-sub');
+      if (poolEl) poolEl.textContent = `范围共 ${pool.length} 题`;
+      const timeEl = document.getElementById('mock-time-sub');
+      if (timeEl) timeEl.textContent = mins ? `${mins} 分钟` : '不限时';
+      const btn = document.getElementById('mock-start-btn');
+      if (btn) {
+        btn.disabled = actualCount === 0;
+        btn.textContent = `开始模拟考（${actualCount} 题${mins ? ` · ${mins}分钟` : ''}）`;
+      }
+      document.querySelectorAll('#mock-ch-list .check-cell').forEach(el => {
+        const chId = el.getAttribute('data-ch');
+        el.classList.toggle('checked', selectedSet.has(chId));
+      });
+    }
+
+    // ================= RENDER VAUL BOTTOM SHEET =================
+    function renderModal(animateIn) {
+      const root = document.getElementById('modal-root');
+      if (!modal) {
+        root.innerHTML = '';
+        return;
+      }
+
+      let title = '';
+      let bodyHtml = '';
+
+      if (modal === 'sheet' && session) {
+        const answeredCnt = session.questions.filter((q, i) => session.answers[i] || (!q.answer && state.tentative[q.id])).length;
+        title = `答题卡（${answeredCnt}/${session.questions.length}）`;
+        const cells = session.questions.map((q, i) => {
+          const ans = session.answers[i] || (!q.answer ? state.tentative[q.id] : undefined);
+          let cls = 'grid-num';
+          if (i === session.idx) cls += ' curr';
+          if (ans) {
+            if (session.mode === 'exam' && !session.isExamReview) cls += ' done-pick';
+            else if (!q.answer) cls += ' done-tent';
+            else cls += (ans === q.answer ? ' done-ok' : ' done-err');
+          }
+          return `<div class="${cls}" onclick="jumpQ(${i})">${i + 1}</div>`;
+        }).join('');
+        bodyHtml = `
+          <div class="ios-group" style="padding:14px;">
+            <div class="sheet-grid">${cells}</div>
+          </div>
+          ${session.mode === 'exam' && !session.isExamReview
+            ? `<button type="button" class="cta-full" onclick="finishExam()">交卷（已答 ${answeredCnt}/${session.questions.length}）</button>`
+            : ''}
+        `;
+      } else if (modal === 'settings') {
+        const ov = computeOverall();
+        title = '设置';
+        bodyHtml = `
+          <div class="ios-group">
+            <div class="setting-cell">
+              <div>
+                <div class="setting-name">打乱选项顺序</div>
+                <div class="setting-desc">选择题选项随机排列，避免背位置</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" ${state.settings.shuffleOptions ? 'checked' : ''} onchange="toggleSetting('shuffleOptions', this.checked)" />
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
+            <div class="setting-cell">
+              <div>
+                <div class="setting-name">答对自动下一题</div>
+                <div class="setting-desc">练习模式下选对后自动切题</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" ${state.settings.autoNext ? 'checked' : ''} onchange="toggleSetting('autoNext', this.checked)" />
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
+            <div class="setting-cell">
+              <div>
+                <div class="setting-name">连对 2 次自动斩题</div>
+                <div class="setting-desc">错题连对两次后移出错题本，保留统计</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" ${state.settings.autoKill ? 'checked' : ''} onchange="toggleSetting('autoKill', this.checked)" />
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="ios-group">
+            <div class="ios-cell" onclick="toggleBackupArea()">
+              <div class="cell-main">
+                <div class="cell-title">进度备份与恢复</div>
+                <div class="cell-sub">已刷 ${ov.answeredUnique} 题 · 笔记 ${ov.noteCount} 条 · 暂定 ${ov.tentativeCount} 题</div>
+              </div>
+              <div class="cell-trailing">
+                <span id="backup-toggle-txt" style="font-size:13.5px;color:var(--blue);">${showBackupArea ? '收起' : '展开'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="settings-backup-wrap">${buildBackupPanelHtml()}</div>
+
+          <button type="button" class="destructive-cell" onclick="resetAllProgress()">清空本机所有刷题记录</button>
+        `;
+      } else if (modal === 'stats') {
+        title = '错题榜';
+        const activeCnt = ALL_QUESTIONS.filter(q => q.answer && isActiveWrong(state.stats[q.id])).length;
+        const allCnt = ALL_QUESTIONS.filter(q => (state.stats[q.id]?.attempts || 0) > 0).length;
+        const masteredCnt = ALL_QUESTIONS.filter(q => q.answer && (state.stats[q.id]?.wrong || 0) > 0 && state.stats[q.id]?.mastered).length;
+        const idx = ['active', 'all', 'mastered'].indexOf(statsTab);
+
+        bodyHtml = `
+          <div style="margin-bottom:12px;">
+            ${segControlHtml({
+              id: 'stats-seg',
+              items: [
+                { value: 'active', label: `错题本 (${activeCnt})` },
+                { value: 'all', label: `错误率 (${allCnt})` },
+                { value: 'mastered', label: `已斩 (${masteredCnt})` }
+              ],
+              activeIndex: idx >= 0 ? idx : 0,
+              onClickFn: 'setStatsTab'
+            })}
+          </div>
+          <div id="stats-list-body">${buildStatsListHtml()}</div>
+        `;
+      } else if (modal === 'mockConfig') {
+        title = '模拟考组卷';
+        const gradedChapters = BANK.filter(c => c.showAnswer);
+        const selectedSet = new Set(mockCfg.chapterIds);
+        const pool = ALL_QUESTIONS.filter(q => q.answer && selectedSet.has(q.quizId));
+        const actualCount = mockCfg.count === 0 ? pool.length : Math.min(mockCfg.count, pool.length);
+        const mins = mockCfg.timeMode === 'std'
+          ? Math.max(1, Math.ceil(actualCount * 0.5))
+          : (mockCfg.timeMode === 'relaxed' ? Math.max(1, Math.ceil(actualCount * 0.75)) : 0);
+        const cntIdx = [15, 20, 30, 0].indexOf(mockCfg.count);
+        const timeIdx = ['std', 'relaxed', 'none'].indexOf(mockCfg.timeMode);
+
+        bodyHtml = `
+          <div class="ios-section-head" style="padding-top:0;">
+            <span class="ios-section-title">题量</span>
+            <span class="ios-section-sub" id="mock-pool-sub">范围共 ${pool.length} 题</span>
+          </div>
+          <div style="margin-bottom:14px;">
+            ${segControlHtml({
+              id: 'mock-count-seg',
+              items: [
+                { value: '15', label: '15 题' },
+                { value: '20', label: '20 题' },
+                { value: '30', label: '30 题' },
+                { value: '0', label: '全部' }
+              ],
+              activeIndex: cntIdx >= 0 ? cntIdx : 1,
+              onClickFn: 'setMockCount'
+            })}
+          </div>
+
+          <div class="ios-section-head">
+            <span class="ios-section-title">计时</span>
+            <span class="ios-section-sub" id="mock-time-sub">${mins ? `${mins} 分钟` : '不限时'}</span>
+          </div>
+          <div style="margin-bottom:14px;">
+            ${segControlHtml({
+              id: 'mock-time-seg',
+              items: [
+                { value: 'std', label: '30秒/题' },
+                { value: 'relaxed', label: '45秒/题' },
+                { value: 'none', label: '不限时' }
+              ],
+              activeIndex: timeIdx >= 0 ? timeIdx : 0,
+              onClickFn: 'setMockTime'
+            })}
+          </div>
+
+          <div class="ios-section-head">
+            <span class="ios-section-title">抽题章节</span>
+            <span style="display:flex;gap:12px;font-size:13px;">
+              <button type="button" class="fb-action" style="color:var(--blue);font-weight:500;" onclick="selectAllMockChapters(true)">全选</button>
+              <button type="button" class="fb-action" style="color:var(--label-3);font-weight:500;" onclick="selectAllMockChapters(false)">清空</button>
+            </span>
+          </div>
+          <div class="ios-group" id="mock-ch-list">
+            ${gradedChapters.map(ch => {
+              const checked = selectedSet.has(ch.id);
+              return `
+                <div class="check-cell ${checked ? 'checked' : ''}" data-ch="${ch.id}" onclick="toggleMockChapter('${ch.id}')">
+                  <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+                    <span class="ios-check-circle">${SF.checkSm}</span>
+                    <span style="font-size:14.5px;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(ch.title)}</span>
+                  </div>
+                  <span style="font-size:12.5px;color:var(--label-3);flex-shrink:0;">${ch.count} 题</span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="ios-group">
+            <div class="setting-cell">
+              <div>
+                <div class="setting-name">优先抽未做与错题</div>
+                <div class="setting-desc">从薄弱题目中优先抽取</div>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" ${mockCfg.preferWeak ? 'checked' : ''} onchange="toggleMockPreferWeak(this.checked)" />
+                <span class="ios-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="cta-full" id="mock-start-btn" ${actualCount === 0 ? 'disabled' : ''} onclick="launchMockExam()">
+            开始模拟考（${actualCount} 题${mins ? ` · ${mins}分钟` : ''}）
+          </button>
+        `;
+      } else if (modal === 'tentativeSummary') {
+        const ch = BANK.find(c => c.id === tentativeChapterId);
+        if (ch) {
+          const markedCnt = ch.questions.filter(q => state.tentative[q.id]).length;
+          title = `${ch.title} · 暂定答案`;
+          bodyHtml = `
+            <div style="font-size:13px;color:var(--label-3);padding:0 4px 10px;">
+              已标 ${markedCnt}/${ch.count} 题，均按原题选项记录，点击题号可直达本题。
+            </div>
+            <div class="tent-grid" style="margin-bottom:14px;">
+              ${ch.questions.map((q, idx) => {
+                const ans = state.tentative[q.id];
+                return `
+                  <div class="tent-cell ${ans ? 'marked' : ''}" onclick="jumpChapterQuestion('${ch.id}', ${idx})">
+                    <div class="tent-num">第 ${q.index} 题</div>
+                    <div class="tent-ans">${ans || '-'}</div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="cta-full" style="flex:1;height:42px;font-size:14.5px;" onclick="copyTentativeText('${ch.id}')">复制答案清单</button>
+              <button type="button" class="bar-btn" style="flex:0.75;height:42px;font-size:14.5px;background:#FFFFFF;" onclick="startChapter('${ch.id}', 'seq')">进入本章</button>
+            </div>
+          `;
+        }
+      }
+
+      root.innerHTML = `
+        <div class="sheet-mask ${animateIn ? 'entering' : ''}" id="vaul-mask" onclick="closeModal(event)">
+          <div class="sheet-panel" id="vaul-panel" onclick="event.stopPropagation()">
+            <div class="sheet-drag-zone" id="vaul-drag-zone">
+              <div class="sheet-grabber"></div>
+              <div class="sheet-head">
+                <span class="sheet-title">${escapeHtml(title)}</span>
+                <button type="button" class="sheet-done-btn" title="关闭" onclick="closeModal()">${SF.close}</button>
+              </div>
+            </div>
+            <div class="sheet-scroll" id="vaul-scroll">${bodyHtml}</div>
+          </div>
+        </div>
+      `;
+
+      attachVaulDragHandlers();
+
+      requestAnimationFrame(() => {
+        layoutAllSegments(root, false);
+        if (animateIn) {
+          requestAnimationFrame(() => {
+            const mask = root.querySelector('.sheet-mask');
+            if (mask) mask.classList.remove('entering');
+          });
+        }
+      });
+    }
+
+    // ================= VAUL DRAG-TO-DISMISS GESTURE (GRABBER + TOP-OF-SCROLL) =================
+    function attachVaulDragHandlers() {
+      const mask = document.getElementById('vaul-mask');
+      const panel = document.getElementById('vaul-panel');
+      const dragZone = document.getElementById('vaul-drag-zone');
+      const scrollEl = document.getElementById('vaul-scroll');
+      const shell = document.getElementById('app-shell');
+      if (!mask || !panel || !dragZone) return;
+
+      let sheetDrag = null;
+
+      function onStart(e, fromHeader) {
+        if (e.touches.length !== 1 || sheetClosing) return;
+        if (e.target && e.target.closest('button, input, textarea')) return;
+        if (!fromHeader && scrollEl && scrollEl.scrollTop > 1) return;
+        sheetDrag = {
+          startY: e.touches[0].clientY,
+          startX: e.touches[0].clientX,
+          dy: 0,
+          time: Date.now(),
+          fromHeader,
+          active: fromHeader,
+          height: panel.offsetHeight || 420
+        };
+      }
+
+      function onMove(e) {
+        if (!sheetDrag || e.touches.length !== 1) return;
+        const dy = e.touches[0].clientY - sheetDrag.startY;
+        const dx = e.touches[0].clientX - sheetDrag.startX;
+
+        if (!sheetDrag.active) {
+          if (dy > 6 && Math.abs(dy) > Math.abs(dx) * 1.2 && (!scrollEl || scrollEl.scrollTop <= 0)) {
+            sheetDrag.active = true;
+          } else if (dy < -4 || Math.abs(dx) > 8) {
+            sheetDrag = null;
+            return;
+          } else {
+            return;
+          }
+        }
+
+        e.preventDefault();
+        sheetDrag.dy = dy;
+
+        if (dy >= 0) {
+          panel.style.transition = 'none';
+          panel.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
+          const progress = Math.min(1, dy / Math.max(240, sheetDrag.height));
+          mask.style.transition = 'none';
+          mask.style.opacity = String((1 - progress * 0.65).toFixed(3));
+          if (shell) {
+            const s = 0.95 + 0.05 * progress;
+            const ty = 8 * (1 - progress);
+            const rad = 16 * (1 - progress);
+            shell.style.transition = 'none';
+            shell.style.transform = `scale(${s.toFixed(4)}) translate3d(0, ${ty.toFixed(2)}px, 0)`;
+            shell.style.borderRadius = `${rad.toFixed(1)}px`;
+          }
+        } else {
+          // Upward rubber-band damping
+          const resist = -Math.pow(-dy, 0.68) * 1.3;
+          panel.style.transition = 'none';
+          panel.style.transform = `translate3d(0, ${resist.toFixed(1)}px, 0)`;
+        }
+      }
+
+      function onEnd() {
+        if (!sheetDrag) return;
+        const d = sheetDrag;
+        sheetDrag = null;
+        if (!d.active) return;
+
+        const dt = Math.max(16, Date.now() - d.time);
+        const vy = d.dy / dt;
+        const shouldClose = d.dy > Math.min(130, d.height * 0.28) || (d.dy > 36 && vy > 0.45);
+
+        if (shouldClose) {
+          closeModal();
+        } else {
+          panel.style.transition = 'transform 0.38s cubic-bezier(0.32, 0.72, 0, 1)';
+          panel.style.transform = 'translate3d(0, 0, 0)';
+          mask.style.transition = 'opacity 0.24s ease';
+          mask.style.opacity = '1';
+          if (shell) {
+            shell.style.transition = '';
+            shell.style.transform = '';
+            shell.style.borderRadius = '';
+          }
+        }
+      }
+
+      dragZone.addEventListener('touchstart', e => onStart(e, true), { passive: true });
+      if (scrollEl) scrollEl.addEventListener('touchstart', e => onStart(e, false), { passive: true });
+      panel.addEventListener('touchmove', onMove, { passive: false });
+      panel.addEventListener('touchend', onEnd, { passive: true });
+      panel.addEventListener('touchcancel', onEnd, { passive: true });
+    }
+
+    // ================= RENDER LIGHTBOX =================
+    function renderLightbox(animateIn) {
+      const root = document.getElementById('lightbox-root');
+      if (!lightbox) {
+        root.innerHTML = '';
+        return;
+      }
+      const zoomIdx = [1, 1.5, 2].indexOf(lightbox.zoom);
+      const zoomPct = Math.round(lightbox.zoom * 100);
+      const widthStyle = lightbox.zoom === 1 ? 'max-width:100%;width:auto;' : `width:${zoomPct}%;max-width:none;`;
+
+      root.innerHTML = `
+        <div class="lb-mask ${animateIn ? 'entering' : ''}" onclick="closeLightbox(event)">
+          <div class="lb-panel" onclick="event.stopPropagation()">
+            <div class="lb-head">
+              <span class="lb-title">${escapeHtml(lightbox.title)}</span>
+              <div class="lb-tools">
+                <div style="width:142px;">
+                  ${segControlHtml({
+                    id: 'lb-zoom-seg',
+                    items: [
+                      { value: '1', label: '1×' },
+                      { value: '1.5', label: '1.5×' },
+                      { value: '2', label: '2×' }
+                    ],
+                    activeIndex: zoomIdx >= 0 ? zoomIdx : 0,
+                    onClickFn: 'setLightboxZoom'
+                  })}
+                </div>
+                <button type="button" class="sheet-done-btn" title="关闭" onclick="closeLightbox()">${SF.close}</button>
+              </div>
+            </div>
+            <div class="lb-stage">
+              <div class="lb-wrap ${lightbox.zoom > 1 ? 'zoomed' : ''}" id="lb-img-wrap">
+                ${lightbox.images.map(src => `<img src="${src}" alt="原图" style="${widthStyle}" />`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      requestAnimationFrame(() => {
+        layoutAllSegments(root, false);
+        if (animateIn) {
+          requestAnimationFrame(() => {
+            const mask = root.querySelector('.lb-mask');
+            if (mask) mask.classList.remove('entering');
+          });
+        }
+      });
+    }
+
+    function renderMainView() {
+      const app = document.getElementById('app');
+      let html = '';
+      if (view === 'home') html = renderHome();
+      else if (view === 'quiz') html = renderQuiz();
+      else if (view === 'examResult') html = renderExamResult();
+      app.innerHTML = html;
+    }
+
+    function render() {
+      renderMainView();
+      renderModal(false);
+      renderLightbox(false);
+    }
+
+    // ================= EXPOSED ACTIONS =================
+    window.setChapterMode = (mode, idx) => {
+      chapterMode = mode;
+      slideSegmentThumb('chapter-mode-seg', idx);
+      const group = document.getElementById('chapter-list-group');
+      if (group) group.innerHTML = buildChapterListHtml();
+    };
+
+    window.startChapter = (chId, modeType) => {
+      const ch = BANK.find(c => c.id === chId);
+      if (!ch) return;
+      let qs = ch.questions.slice();
+      let title = ch.title;
+      let recite = false;
+
+      if (modeType === 'rand') {
+        qs = shuffle(qs);
+        title += '（随机）';
+      } else if (modeType === 'recite') {
+        if (ch.showAnswer) {
+          recite = true;
+          title += '（背题）';
+        } else {
+          showToast('本章暂未出答案，已进入自测', 'info');
+        }
+      } else if (modeType === 'unseen') {
+        qs = ch.showAnswer
+          ? qs.filter(q => !state.stats[q.id] || state.stats[q.id].attempts === 0)
+          : qs.filter(q => !state.tentative[q.id]);
+        if (!qs.length) {
+          showToast(ch.showAnswer ? '本章已全部做过' : '本章已全部标记', 'ok');
+          return;
+        }
+        title += '（未做）';
+      }
+      startSession({ title, questions: qs, mode: 'practice', recite });
+    };
+
+    window.startUnseenOnly = () => {
+      const unseenGraded = ALL_QUESTIONS.filter(q => q.answer && (!state.stats[q.id] || state.stats[q.id].attempts === 0));
+      if (unseenGraded.length) {
+        startSession({ title: '未做新题', questions: unseenGraded, mode: 'practice' });
+        return;
+      }
+      const unmarked = ALL_QUESTIONS.filter(q => !q.answer && !state.tentative[q.id]);
+      if (unmarked.length) {
+        showToast('有答案的题已刷完，进入第9/10章', 'info');
+        startSession({ title: '第9/10章未标题', questions: unmarked, mode: 'practice' });
+        return;
+      }
+      showToast('全部题目都已做过', 'ok');
+    };
+
+    window.startAllRandom = () => {
+      const qs = shuffle(ALL_QUESTIONS.filter(q => q.answer));
+      startSession({ title: '随机刷题', questions: qs, mode: 'practice' });
+    };
+
+    window.startWrongFocus = () => {
+      const qs = ALL_QUESTIONS
+        .filter(q => q.answer && isActiveWrong(state.stats[q.id]))
+        .sort((a, b) => {
+          const sa = state.stats[a.id], sb = state.stats[b.id];
+          const ra = sa.wrong / sa.attempts, rb = sb.wrong / sb.attempts;
+          if (rb !== ra) return rb - ra;
+          return sb.wrong - sa.wrong;
+        });
+      if (!qs.length) {
+        showToast('当前没有错题', 'ok');
+        return;
+      }
+      startSession({ title: '错题本', questions: qs, mode: 'practice' });
+    };
+
+    window.startFavs = () => {
+      const qs = ALL_QUESTIONS.filter(q => state.stats[q.id]?.fav);
+      if (!qs.length) {
+        showToast('还没有收藏的题目', 'info');
+        return;
+      }
+      startSession({ title: '收藏', questions: qs, mode: 'practice' });
+    };
+
+    window.startNotedQuestions = () => {
+      const qs = ALL_QUESTIONS.filter(q => state.notes[q.id] && state.notes[q.id].trim());
+      if (!qs.length) {
+        showToast('还没有写过笔记', 'info');
+        return;
+      }
+      startSession({ title: '笔记', questions: qs, mode: 'practice' });
+    };
+
+    window.practiceSingle = (qid) => {
+      const q = Q_MAP[qid];
+      if (!q) return;
+      startSession({ title: `${q.chapterTitle} · 第${q.index}题`, questions: [q], mode: 'practice' });
+    };
+
+    window.openStatsSheet = () => { openSheet('stats'); };
+    window.openSettings = () => { showBackupArea = false; openSheet('settings'); };
+
+    window.toggleBackupArea = () => {
+      showBackupArea = !showBackupArea;
+      const wrap = document.getElementById('settings-backup-wrap');
+      const txt = document.getElementById('backup-toggle-txt');
+      if (wrap) wrap.innerHTML = buildBackupPanelHtml();
+      if (txt) txt.textContent = showBackupArea ? '收起' : '展开';
+    };
+
+    window.setStatsTab = (t, idx) => {
+      statsTab = t;
+      slideSegmentThumb('stats-seg', idx);
+      renderStatsBodyOnly();
+    };
+
+    window.openMockConfig = () => {
+      if (!mockCfg.chapterIds.length) {
+        mockCfg.chapterIds = BANK.filter(c => c.showAnswer).map(c => c.id);
+      }
+      openSheet('mockConfig');
+    };
+    window.setMockCount = (val, idx) => {
+      mockCfg.count = Number(val);
+      slideSegmentThumb('mock-count-seg', idx);
+      updateMockDynamicUI();
+    };
+    window.setMockTime = (val, idx) => {
+      mockCfg.timeMode = val;
+      slideSegmentThumb('mock-time-seg', idx);
+      updateMockDynamicUI();
+    };
+    window.toggleMockPreferWeak = (v) => { mockCfg.preferWeak = v; };
+    window.toggleMockChapter = (chId) => {
+      const set = new Set(mockCfg.chapterIds);
+      if (set.has(chId)) set.delete(chId);
+      else set.add(chId);
+      mockCfg.chapterIds = Array.from(set);
+      updateMockDynamicUI();
+    };
+    window.selectAllMockChapters = (all) => {
+      mockCfg.chapterIds = all ? BANK.filter(c => c.showAnswer).map(c => c.id) : [];
+      updateMockDynamicUI();
+    };
+    window.launchMockExam = () => {
+      const set = new Set(mockCfg.chapterIds);
+      const pool = ALL_QUESTIONS.filter(q => q.answer && set.has(q.quizId));
+      if (!pool.length) {
+        showToast('请至少选择一个章节', 'err');
+        return;
+      }
+      let picked = [];
+      const target = mockCfg.count === 0 ? pool.length : Math.min(mockCfg.count, pool.length);
+      if (mockCfg.preferWeak) {
+        const weak = shuffle(pool.filter(q => {
+          const st = state.stats[q.id];
+          return !st || st.attempts === 0 || isActiveWrong(st);
+        }));
+        const rest = shuffle(pool.filter(q => !weak.includes(q)));
+        picked = shuffle(weak.concat(rest).slice(0, target));
+      } else {
+        picked = shuffle(pool).slice(0, target);
+      }
+      const mins = mockCfg.timeMode === 'std'
+        ? Math.max(1, Math.ceil(picked.length * 0.5))
+        : (mockCfg.timeMode === 'relaxed' ? Math.max(1, Math.ceil(picked.length * 0.75)) : 0);
+      const gradedCount = BANK.filter(c => c.showAnswer).length;
+      const scopeName = set.size === gradedCount ? '全库' : `${set.size}章`;
+      startSession({
+        title: `模拟考 · ${scopeName} ${picked.length}题`,
+        questions: picked,
+        mode: 'exam',
+        timeLimitSec: mins * 60
+      });
+    };
+
+    window.reviewExamWrongs = () => {
+      const wrongQs = session.questions.filter((q, i) => q.answer && session.answers[i] !== q.answer);
+      startSession({ title: '模拟错题', questions: wrongQs, mode: 'practice' });
+    };
+
+    window.reviewExamIndex = (i) => {
+      session.isExamReview = true;
+      session.mode = 'practice';
+      session.recite = false;
+      session.idx = i;
+      lastInteraction = null;
+      pendingCardAnim = 'enter-right';
+      view = 'quiz';
+      render();
+      window.scrollTo(0, 0);
+    };
+
+    window.backToExamResult = () => {
+      flushUnsavedNote();
+      resetVaulImmediate();
+      view = 'examResult';
+      lightbox = null;
+      render();
+      window.scrollTo(0, 0);
+    };
+
+    window.openTentativeSummary = (chId, e) => {
+      if (e) e.stopPropagation();
+      tentativeChapterId = chId;
+      openSheet('tentativeSummary');
+    };
+
+    window.jumpChapterQuestion = (chId, idx) => {
+      const ch = BANK.find(c => c.id === chId);
+      if (!ch) return;
+      startSession({
+        title: ch.title,
+        questions: ch.questions.slice(),
+        mode: 'practice',
+        restored: { idx, answers: {}, optionOrders: {} }
+      });
+    };
+
+    window.copyTentativeText = (chId) => {
+      const ch = BANK.find(c => c.id === chId);
+      if (!ch) return;
+      const lines = ch.questions.map(q => `${q.index}.${state.tentative[q.id] || '未选'}`);
+      copyTextToClipboard(`${ch.title} 暂定答案：\n${lines.join('  ')}`, '已复制暂定答案');
+    };
+
+    window.goHome = () => {
+      flushUnsavedNote();
+      clearTimers();
+      resetVaulImmediate();
+      if (session && view === 'quiz' && !session.isExamReview) {
+        persistCurrentSession();
+      }
+      view = 'home';
+      lightbox = null;
+      lastInteraction = null;
+      render();
+      window.scrollTo(0, 0);
+    };
+
+    window.prevQ = () => {
+      if (!session || session.idx <= 0) return;
+      goToQuestion(session.idx - 1, 'enter-left');
+    };
+
+    window.nextQ = () => {
+      if (!session || session.idx >= session.questions.length - 1) return;
+      goToQuestion(session.idx + 1, 'enter-right');
+    };
+
+    window.jumpQ = (i) => {
+      if (!session || i < 0 || i >= session.questions.length) return;
+      const dir = i >= session.idx ? 'enter-right' : 'enter-left';
+      resetVaulImmediate();
+      goToQuestion(i, dir);
+    };
+
+    window.toggleRecite = () => {
+      if (!session) return;
+      session.recite = !session.recite;
+      lastInteraction = null;
+      persistCurrentSession();
+      renderMainView();
+    };
+
+    window.openSheet = openSheet;
+    window.closeModal = closeModal;
+
+    window.openStemLightbox = (e) => {
+      if (!session) return;
+      const q = session.questions[session.idx];
+      openLightbox(`第 ${session.idx + 1} 题 · 题干`, q.stemImages || [], e);
+    };
+    window.openOptLightbox = (pos, e) => {
+      if (!session) return;
+      const q = session.questions[session.idx];
+      const { list, isShuffled } = getDisplayOptions(q, session.idx);
+      const opt = list[pos];
+      if (!opt) return;
+      const label = `选项 ${opt.displayLabel}${isShuffled ? `（原 ${opt.origLabel}）` : ''}`;
+      openLightbox(label, opt.images || [], e);
+    };
+
+    window.cancelEditNote = (qid) => {
+      noteEditingQid = null;
+      if (!(state.notes[qid] && state.notes[qid].trim())) {
+        noteOpenMap[qid] = false;
+      }
+      lastInteraction = null;
+      renderMainView();
+    };
+
+    function copyTextToClipboard(text, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(okMsg, 'ok'))
+          .catch(() => fallbackCopy(text, okMsg));
+      } else {
+        fallbackCopy(text, okMsg);
+      }
+    }
+
+    function fallbackCopy(text, okMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(okMsg, 'ok');
+      } catch (e) {
+        showToast('请长按文本框手动复制', 'info');
+      }
+      document.body.removeChild(ta);
+    }
+
+    window.copyBackup = () => {
+      const el = document.getElementById('backup-out');
+      if (!el) return;
+      copyTextToClipboard(el.value, '存档码已复制');
+    };
+
+    window.importBackup = () => {
+      const raw = (document.getElementById('backup-in')?.value || '').trim();
+      if (!raw) {
+        showToast('请先粘贴存档码', 'info');
+        return;
+      }
+      try {
+        const parsed = decodeBackup(raw);
+        if (!parsed || typeof parsed.stats !== 'object') throw new Error('invalid');
+        state = normalizeState(parsed);
+        saveState();
+        resetVaulImmediate();
+        showToast('进度已恢复', 'ok');
+        render();
+      } catch (e) {
+        showToast('存档码格式有误', 'err');
+      }
+    };
+
+    window.resetAllProgress = () => {
+      if (!confirm('确定清空本机全部刷题记录、笔记与暂定答案吗？')) return;
+      state = normalizeState(null);
+      prevRingPct = 0;
+      prevTickVals = {};
+      saveState();
+      resetVaulImmediate();
+      showToast('已清空记录', 'info');
+      render();
+    };
+
+    window.chooseOption = chooseOption;
+    window.clearTentative = clearTentative;
+    window.toggleMastered = toggleMastered;
+    window.finishExam = finishExam;
+    window.toggleFav = toggleFav;
+    window.toggleSetting = toggleSetting;
+    window.resumeLastSession = resumeLastSession;
+    window.dismissLastSession = dismissLastSession;
+    window.toggleNoteBox = toggleNoteBox;
+    window.startEditNote = startEditNote;
+    window.saveNote = saveNote;
+    window.clearNote = clearNote;
+    window.setLightboxZoom = setLightboxZoom;
+    window.closeLightbox = closeLightbox;
+
+    // ================= SCROLL & RESIZE LISTENERS =================
+    window.addEventListener('scroll', () => {
+      if (view !== 'home') return;
+      const bar = document.getElementById('main-navbar');
+      if (bar) bar.classList.toggle('scrolled', window.scrollY > 28);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      layoutAllSegments(document, false);
+    }, { passive: true });
+
+    // ================= DESKTOP KEYBOARD SHORTCUTS =================
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === 'Escape') {
+        if (lightbox) {
+          closeLightbox();
+          return;
+        }
+        if (modal) {
+          closeModal();
+          return;
+        }
+        const active = document.activeElement;
+        if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT')) {
+          active.blur();
+        }
+        return;
+      }
+
+      if (lightbox || modal) return;
+
+      const active = document.activeElement;
+      if (active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.isContentEditable)) {
+        return;
+      }
+
+      if (view !== 'quiz' || !session) return;
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        window.prevQ();
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        window.nextQ();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (session.idx < session.questions.length - 1) {
+          window.nextQ();
+        } else if (session.mode === 'exam' && !session.isExamReview) {
+          if (confirm('已是最后一题，确定交卷吗？')) finishExam();
+        } else {
+          showToast('已是最后一题', 'info');
+        }
+        return;
+      }
+
+      const keyUpper = e.key.toUpperCase();
+      let optIndex = -1;
+      if (keyUpper >= 'A' && keyUpper <= 'E') {
+        optIndex = keyUpper.charCodeAt(0) - 65;
+      } else if (e.key >= '1' && e.key <= '5') {
+        optIndex = Number(e.key) - 1;
+      }
+
+      if (optIndex >= 0) {
+        const q = session.questions[session.idx];
+        const { list } = getDisplayOptions(q, session.idx);
+        if (optIndex < list.length) {
+          e.preventDefault();
+          chooseOption(list[optIndex].origLabel);
+        }
+      }
+    });
+
+    // ================= FLUID INERTIA FINGER-TRACKING CARD SWIPE (60FPS) =================
+    let drag = null;
+
+    document.addEventListener('touchstart', (e) => {
+      if (view !== 'quiz' || !session || modal || lightbox) { drag = null; return; }
+      if (e.touches.length !== 1) { drag = null; return; }
+      const target = e.target;
+      if (!target || target.closest('textarea, input, select, .sheet-mask, .lb-mask, .bottom-bar, .navbar')) {
+        drag = null;
+        return;
+      }
+      const card = document.getElementById('swipe-q-card');
+      if (!card) { drag = null; return; }
+      const t = e.touches[0];
+      drag = {
+        card,
+        startX: t.clientX,
+        startY: t.clientY,
+        dx: 0,
+        time: Date.now(),
+        axis: null
+      };
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (!drag || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - drag.startX;
+      const dy = t.clientY - drag.startY;
+
+      if (!drag.axis) {
+        if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+        drag.axis = Math.abs(dx) > Math.abs(dy) * 1.2 ? 'x' : 'y';
+      }
+
+      if (drag.axis !== 'x') return;
+
+      e.preventDefault();
+      drag.dx = dx;
+
+      const atStartEdge = session.idx === 0 && dx > 0;
+      const atEndEdge = session.idx === session.questions.length - 1 && dx < 0;
+      let visualX = dx;
+      if (atStartEdge || atEndEdge) {
+        visualX = Math.sign(dx) * Math.pow(Math.abs(dx), 0.72) * 1.5;
+      }
+
+      const opacity = (atStartEdge || atEndEdge)
+        ? 1
+        : Math.max(0.58, 1 - Math.abs(visualX) / 520);
+
+      drag.card.style.transition = 'none';
+      drag.card.style.animation = 'none';
+      drag.card.style.transform = `translate3d(${visualX.toFixed(1)}px, 0, 0)`;
+      drag.card.style.opacity = opacity.toFixed(3);
+    }, { passive: false });
+
+    function finishCardDrag() {
+      if (!drag) return;
+      const d = drag;
+      drag = null;
+      if (d.axis !== 'x') return;
+
+      const dt = Math.max(16, Date.now() - d.time);
+      const velocity = d.dx / dt; // px/ms
+      const goNext = d.dx < 0 && session.idx < session.questions.length - 1;
+      const goPrev = d.dx > 0 && session.idx > 0;
+      const triggered = (Math.abs(d.dx) > 74) || (Math.abs(d.dx) > 36 && Math.abs(velocity) > 0.42);
+
+      if (triggered && (goNext || goPrev)) {
+        const flyX = goNext ? '-106%' : '106%';
+        const targetIdx = goNext ? session.idx + 1 : session.idx - 1;
+        const enterAnim = goNext ? 'enter-right' : 'enter-left';
+        const flyMs = Math.round(Math.max(130, Math.min(220, 210 - Math.abs(velocity) * 55)));
+        d.card.style.transition = `transform ${flyMs}ms cubic-bezier(0.32, 0.72, 0, 1), opacity ${flyMs}ms ease`;
+        d.card.style.transform = `translate3d(${flyX}, 0, 0)`;
+        d.card.style.opacity = '0';
+        setTimeout(() => {
+          if (session && view === 'quiz') {
+            goToQuestion(targetIdx, enterAnim);
+          }
+        }, Math.max(115, flyMs - 30));
+      } else {
+        d.card.style.transition = 'transform 0.36s cubic-bezier(0.22, 1.25, 0.36, 1), opacity 0.22s ease';
+        d.card.style.transform = 'translate3d(0, 0, 0)';
+        d.card.style.opacity = '1';
+      }
+    }
+
+    document.addEventListener('touchend', finishCardDrag, { passive: true });
+    document.addEventListener('touchcancel', finishCardDrag, { passive: true });
+
+    // ================= BOOTSTRAP =================
+    fetch('questions.json')
+      .then(r => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then(data => {
+        BANK = data;
+        ALL_QUESTIONS = [];
+        Q_MAP = {};
+        for (const ch of BANK) {
+          for (const q of ch.questions) {
+            q.chapterTitle = ch.title;
+            ALL_QUESTIONS.push(q);
+            Q_MAP[q.id] = q;
+          }
+        }
+        mockCfg.chapterIds = BANK.filter(c => c.showAnswer).map(c => c.id);
+        render();
+      })
+      .catch(err => {
+        document.getElementById('app').innerHTML = `<div class="empty-tip" style="color:var(--red);padding-top:90px;">题库加载失败：${escapeHtml(err.message)}</div>`;
+      });
+  </script>
+</body>
+</html>
