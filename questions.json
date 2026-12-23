@@ -4601,7 +4601,7 @@
         "index": 10,
         "score": 6,
         "type": "single",
-        "answer": "",
+        "answer": "D",
         "stemImages": [
           "assets/q/4517813_10_b1f7d525925f.png"
         ],
@@ -4631,7 +4631,7 @@
             ]
           }
         ],
-        "mnemonic": "多数耐热仍致敏，果蔬花粉热易毁，以老师口径为准"
+        "mnemonic": "热加工是否仍致敏，视过敏原种类差异大"
       },
       {
         "id": "4517813_11",
@@ -5055,7 +5055,7 @@
         "index": 8,
         "score": 8,
         "type": "single",
-        "answer": "A",
+        "answer": "B",
         "stemImages": [
           "assets/q/4517853_8_aeef31ee9b19.png"
         ],
@@ -5085,7 +5085,7 @@
             ]
           }
         ],
-        "mnemonic": "首创高危产量大，一步不省做系统全部毒性试验"
+        "mnemonic": "我国首创先急毒、遗毒、90天和致畸再定步"
       },
       {
         "id": "4517853_9",
